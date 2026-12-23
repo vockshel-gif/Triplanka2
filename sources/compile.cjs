@@ -70,36 +70,6 @@ for (let y = 0; y < 580; y++)
       4 * (600 * y + x),
     );
   }
-const stations = [227, 338, 339, 340, 341, 342, 343, 345].map((n) => {
-  const { cityName, climate } = require("./" + n + ".json").city;
-  if (
-    climate.datab !== 1961 ||
-    climate.datae !== 1990 ||
-    climate.climateMonth.length !== 12
-  )
-    throw Error(cityName);
-  return {
-    id: n,
-    name: cityName,
-    months: climate.climateMonth.map(({ minTemp, maxTemp, rainfall }, i) => {
-      if (!minTemp || !maxTemp || !rainfall) throw Error(cityName + i);
-      return [minTemp, maxTemp, rainfall].map(Number);
-    }),
-  };
-});
-// Hambantota, 1961–90. JICA table 2.4 temperatures and DWD 43497 rainfall.
-const low = [
-  22.8, 23, 23.9, 25, 25.5, 25.2, 24.7, 24.6, 24.5, 24.2, 23.6, 23.3,
-];
-const high = [
-  29.8, 30.2, 30.9, 31.2, 30.7, 30.3, 30.6, 30.1, 29.9, 30, 29.8, 29.6,
-];
-const rain = [58, 47, 66, 95, 89, 59, 48, 55, 71, 151, 188, 118];
-stations.push({
-  id: 43497,
-  name: "Hambantota",
-  months: low.map((v, i) => [v, high[i], rain[i]]),
-});
 fs.writeFileSync(
   "geography.json",
   JSON.stringify({
@@ -109,4 +79,4 @@ fs.writeFileSync(
       "data:image/png;base64," + PNG.sync.write(terrain).toString("base64"),
   }),
 );
-fs.writeFileSync("climate.json", JSON.stringify(stations, null, 2));
+// climate.json comes from sources/climate.cjs.

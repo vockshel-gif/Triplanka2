@@ -57,11 +57,8 @@ const { chromium } = require("playwright"),
         window.scrollTo({top:0,behavior:"instant"});
         await new Promise(resolve => requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       });
-      await p.locator('header [data-act="plan"]').tap();
-      await p.waitForSelector("#brief");
-      await p.locator("#advance").tap();
-      await p.waitForSelector("#customer");
-      await p.locator("dialog .close").tap();
+      await p.locator('#tours [data-act="enquire"]').tap();
+      await p.waitForSelector(".question h3");
       console.log(
         lang,
         await p.evaluate(async () => {
@@ -90,6 +87,17 @@ const { chromium } = require("playwright"),
         }),
       );
     }
+    // The detailed planner, on an inner page.
+    await p.goto(p.url().split(/[?#]/)[0] + "?page=destinations/anuradhapura");
+    for (const lang of ["fr", "ru", "it", "es", "en"]) {
+      await p.selectOption("#language", lang);
+      await p.locator('header [data-act="plan"]').tap();
+      await p.waitForSelector("#brief");
+      await p.locator("#advance").tap();
+      await p.waitForSelector("#customer");
+      await p.locator("dialog .close").tap();
+    }
+    console.log("planner checked in 5 languages");
   } finally {
     await b.close();
   }

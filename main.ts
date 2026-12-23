@@ -4,25 +4,27 @@ import {
   pageKey,
   href,
   hotels,
+  hotelSite,
   product,
   detail,
   matchTour,
   rates,
+  routes,
 } from "./products";
 import { brief } from "./dossier";
 import "./journal.css";
 import { media } from "./media";
-import "@fontsource/fraunces/latin-800.css";
-import "@fontsource/fraunces/latin-700-italic.css";
-import "@fontsource/caveat/latin-700.css";
-import "@fontsource/dm-sans/latin-500.css";
-import "@fontsource/dm-sans/latin-700.css";
+// One typeface for the whole site. These files also cover Russian.
+import "@fontsource/nunito/600.css";
+import "@fontsource/nunito/800.css";
+import "@fontsource/nunito/900.css";
 import "@fortawesome/fontawesome-free/css/fontawesome.css";
 import "@fortawesome/fontawesome-free/css/solid.css";
 import "@fortawesome/fontawesome-free/css/brands.css";
 import "./style.css";
-import { explore, album, stops, current } from "./journeys";
-const brand = `<a href="${href("")}" class="brand"><img src="${media("brand.png")}" alt="Trip Sri Lanka"></a>`;
+import { explore, album, stops, stopNames, current } from "./journeys";
+import { towns } from "./towns";
+const brand = `<a href="${href("")}" class="brand"><img src="${media("logo.jpg")}" alt="Trip Sri Lanka"></a>`;
 let spot = -1;
 
 const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
@@ -81,8 +83,6 @@ const choices = (arr: string[], index: number, key: string) =>
       ),
     )
     .join("");
-const row = (title: string, id: string) =>
-  `<h4>${title}</h4><div class="choices" id="${id}"></div>`;
 const dialog = document.querySelector("dialog")!;
 const stamps = [
   "tuk",
@@ -100,6 +100,7 @@ const stamps = [
   "boat",
 ];
 import { translate, languages, labels } from "./locale";
+import { enquiry, parties } from "./enquiry";
 import { atlas, sites, suggested, inSeason } from "./map";
 import { mountReviews } from "./reviews";
 function read(k: string) {
@@ -136,15 +137,11 @@ const sizes = Object.keys(rates).map(Number),
   prices = sizes.map((n) => rates[n].toLocaleString("en-US"));
 let slide = 0,
   vibe = 0,
-  type = -1,
   month = -1,
-  size = 1,
   period = new Date().getMonth(),
   pin = suggested(period),
   view = 0;
-let picks = ["tuk", "elephant"],
-  hotel = -1,
-  visit = -1;
+let picks = ["tuk", "elephant"];
 
 let months: string[] = [],
   vibes: string[] = [],
@@ -154,11 +151,41 @@ const ids = ["tours", "destinations", "guide", "about"];
 const nav = () => book(lang).navigation;
 const root = !pageKey;
 for (const x of read("stops").split(",").filter(Boolean))
-  if (sites[+x]) stops.add(+x);
+  if (towns[+x]) stops.add(+x);
 
 const whats = `<a class="btn green" aria-label="WhatsApp" href="${wa}">${icon("whatsapp")}<span>WhatsApp</span></a>`;
 const plan = () =>
   button(t("plan") + " " + icon("arrow-right"), "plan", "btn coral");
+// On the homepage, "Plan the Trip" leads to the short enquiry instead of the detailed planner.
+const startPlan = () =>
+  root
+    ? button(t("plan") + " " + icon("arrow-right"), "enquire", "btn coral")
+    : plan();
+let form: ReturnType<typeof enquiry> | undefined;
+// Homepage stickers and the wish each one adds to the enquiry.
+const stickerWish: Record<string, string> = {
+  train: "train",
+  elephant: "elephants",
+  rock: "sigiriya",
+  whale: "whales",
+  light: "galle",
+  tea: "tea",
+  lotus: "wellness",
+  peacock: "kataragama",
+  bird: "rainforest",
+  sun: "beaches",
+  palm: "beaches",
+  boat: "beaches",
+};
+function toEnquiry(value?: number) {
+  if (dialog.open) dialog.close();
+  form?.begin(value);
+  $(value === undefined ? "#enquire" : ".pass").scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
+      ? "auto"
+      : "smooth",
+  });
+}
 function theme() {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   $('meta[name="theme-color"]').setAttribute(
@@ -191,37 +218,35 @@ function render() {
 
   $("main").innerHTML = `
 <header><div class="wrap">${brand}<nav>${nav()}</nav>
-<div class="tools"><button class="btn coral" data-act="plan" aria-label="${t("plan")}"><span>${t("plan")}</span>${icon("arrow-right")}${icon("map-location-dot")}</button>${whats}
+<div class="tools"><button class="btn coral" data-act="${root ? "enquire" : "plan"}" aria-label="${t("plan")}"><span>${t("plan")}</span>${icon("arrow-right")}${icon("map-location-dot")}</button>${whats}
 <label class="language">${lang.toUpperCase()}<select id="language" aria-label="${t("language")}">${languages.map((l, i) => `<option value="${l}" ${l === lang ? "selected" : ""}>${labels[i]} (${l.toUpperCase()})</option>`).join("")}</select></label>
 <button id="theme" aria-label="${t("dark")}" data-act="theme"></button>
 <button aria-label="${t("menu")}" aria-haspopup="dialog" class="mobile" data-act="menu">${icon("bars")}</button></div></div></header>
 <section class="wrap hero"><div class="intro"><div class="eyebrow">${t("tag")}</div>
 <h1>Sri Lanka,<br><em>${t("headline")}<svg viewBox="0 0 400 32"><path fill="#E9B949" d="M1 24Q147 -15 399 13 Q342 12 311 15 Q369 14 395 22 Q182 7 6 31Z"/></svg></em>${sticker("sun")}</h1>
 <p>${t("intro")}</p>
-<div class="actions">${plan()}<a class="btn" href="${href("tours")}">${t("explore")}</a></div>
+<div class="starter"><b>${steps[0]}</b><div>${types.map((name, i) => button(art(parties[i]) + name, "start " + i)).join("")}</div></div><a href="${href("tours")}">${t("explore")}</a>
 <div class="trust">${list("trust")
     .map((a, i) => `<span>${a}</span>`)
     .join("")}</div></div>
-<div class="album"><img class="flagship" src="${media("flagship.png")}" alt="Trip Sri Lanka">
+<div class="album"><img class="flagship" src="${media("logo.jpg")}" alt="Trip Sri Lanka">
 <svg class="trail" viewBox="0 0 600 500"><path d="M5 155C180 95 30 0 35 90S360 0 542 108S480 320 591 378" stroke="#2B2623" stroke-width="2" stroke-dasharray="7 7" fill="none"/></svg>
 <div class="back"></div><button class="photo" data-act="next" aria-label="${list("photos")[1]}"></button>
 ${["bird", "palm", "elephant", "tuk"].map(sticker).join("")}
 <div class="controls">${button(icon("arrow-left"), "prev").replace("<button", `<button aria-label="${list("photos")[0]}"`)}<div id="dots"></div>${button(icon("arrow-right"), "next").replace("<button", `<button aria-label="${list("photos")[1]}"`)}</div></div>
 </section>
 <div class="wave"></div>
-
+<section id="enquire" class="wrap"></section>
 <section id="destinations" class="wrap center"><h2>${list("vibeTitle")[0]} <em>${list("vibeTitle")[1]}</em></h2><div id="vibes"></div><div id="idea"></div></section>
-<section id="tours" class="wrap split"><div><small>01 — 04 &nbsp; / &nbsp; ${t("builder")}</small><h2>${t("plan")}</h2>
-${row("1. " + steps[0], "types")}
-<h4>2. ${steps[1]}</h4><select aria-label="${steps[1]}" id="month"></select>
-<h4>3. ${steps[2]}</h4><select aria-label="${steps[2]}" id="interest"></select>
-${row("4. " + steps[3], "sizes")}${button(t("reset"), "reset", "link")}</div>
-<article class="ticket"><div class="banner"><img loading="lazy" class="scene" src="${photoUrl(1)}" alt="${places[1]}">${sticker("peacock")}</div><div class="pad"><small>${t("private")}</small><h3>Best of Sri Lanka</h3><div id="quote" aria-live="polite"></div>
-<p>${list("includes").join("<br>")}</p>${t("valid")}<p>${t("termsFlag")}</p>${journal.a(product(0))}<div class="actions">${plan()}</div></div></article></section>
+<section id="tours" class="wrap split"><div><small>${t("private")}</small><h2>Best of Sri Lanka</h2>
+<p class="route">${["Sigiriya", "Pasikuda", "Kandy", "Nuwara Eliya", "Ella", "Weligama", "Galle"].join(" · ")}</p>
+<p>${list("includes").join("<br>")}</p><p>${t("termsFlag")}</p><div class="actions"><a class="btn" href="${href(product(0))}">${list("links")[14]}</a><a class="link" href="${href("tours")}">${t("explore")}</a></div></div>
+<article class="ticket"><div class="banner"><img loading="lazy" class="scene" src="${photoUrl(1)}" alt="${places[1]}">${sticker("peacock")}</div><div class="pad"><div id="quote">${prices.map((p, i) => `<div><b>US$${p}</b> ${t("per")} · ${sizes[i]} PAX</div>`).join("")}</div>
+<p>${t("valid")}</p><div class="actions">${startPlan()}</div></div></article></section>
 <section class="wrap center" id="guide"><small>${list("nav")[2]}</small><h2>${list("guide")[0]} <em>${list("guide")[1]}</em></h2><p>${t("guideHint")}</p>
 <div class="choices" id="months"></div>
 <div id="modes" class="choices"></div><div id="insights"></div></section>
-<section id="about" class="wrap"><figure><img loading="lazy" class="scene" src="${photoUrl(3)}" alt="${places[3]}"><figcaption>${places[3]}</figcaption></figure><div><small>${list("nav")[3]}</small><h2>${t("about")}</h2><p>${t("bio")}</p>${plan()}</div></section>
+<section id="about" class="wrap"><figure><img loading="lazy" class="scene" src="${photoUrl(3)}" alt="${places[3]}"><figcaption>${places[3]}</figcaption></figure><div><small>${list("nav")[3]}</small><h2>${t("about")}</h2><p>${t("bio")}</p>${startPlan()}</div></section>
 
 <section class="wrap center books" id="travelers"><small>${list("albumTitle")[0]}</small><h2>${list("albumTitle")[1]}</h2><div id="travelBook"></div></section>
 <section class="wrap center" id="reviews"><h2>${t("reviews")}</h2><div id="stories"></div></section>
@@ -259,7 +284,10 @@ ${journal.footer}
       .querySelector('meta[property="og:description"]')
       ?.setAttribute("content", desc.slice(0, 170));
   }
-  if (root) photos();
+  if (root) {
+    photos();
+    form = enquiry($("#enquire"), lang, months, stopNames);
+  }
   build();
   if ($("#guide")) guide();
   if ($("#stories")) mountReviews(lang, openPanel);
@@ -346,9 +374,12 @@ function build() {
   $("#idea").insertAdjacentHTML(
     "beforeend",
     '<div class="tags">' +
-      j.a(detail(sites[spot][0])) +
+      j.a(detail(towns[spot])) +
       j.a(product(matchTour[vibe])) +
-      j.button(matchTour[vibe], 'data-place="' + sites[spot][0] + '"') +
+      // On the homepage "Build this trip" above already opens the one form.
+      (root
+        ? ""
+        : j.button(matchTour[vibe], 'data-place="' + towns[spot] + '"')) +
       "</div>",
   );
   const frame = $("#idea .window");
@@ -368,32 +399,7 @@ function build() {
       ].click();
     }
   };
-  if (!root) return;
-  $("#types").innerHTML = choices(types, type, "type");
-  $("#month").innerHTML =
-    '<option value="-1">' + t("flex") + "</option>" + options(months, month);
-  $("#interest").innerHTML = options(vibes, vibe);
-  $("#sizes").innerHTML = choices(
-    sizes.map((n) => n + " PAX"),
-    size,
-    "size",
-  );
-  $("#quote").innerHTML =
-    [
-      types[type],
-      months[month],
-      vibes[vibe],
-      ...[...stops].map((i) => sites[i][0]),
-    ]
-      .filter(Boolean)
-      .join(" · ") +
-    prices
-      .map((p, i) =>
-        size === -1 || size === i
-          ? `<div><b>US$${p}</b> ${t("per")} · ${sizes[i]} PAX</div>`
-          : "",
-      )
-      .join("");
+  form?.refresh();
 }
 
 function guide() {
@@ -411,7 +417,7 @@ function guide() {
       j.a("hotels") +
       "</div><p>" +
       t("climateNote") +
-      " · WMO / JICA / DWD · 1961–1990</p>",
+      " · WMO / NOAA · 1991–2020</p>",
   );
 }
 function openPanel(content: string, drawer = false) {
@@ -441,12 +447,12 @@ function dossier(
     openPanel,
     i,
     vibe,
-    sizes[size],
+    sizes[1],
     months[month],
-    b?.dataset.hotel ? hotels[+b.dataset.hotel] : list("stays")[hotel],
+    b?.dataset.hotel ? hotels[+b.dataset.hotel] : "",
     [...picks],
     stamps,
-    types[type],
+    "",
     b?.dataset.place,
     b?.dataset.days,
     b?.dataset.route,
@@ -489,6 +495,14 @@ document.addEventListener("click", async (e) => {
     return;
   }
   const b = el.closest("button");
+  if (b?.dataset.brief && root) {
+    // The homepage has one form only, so every plan button leads to it.
+    const i = towns.indexOf(b.dataset.place ?? "");
+    if (i >= 0) stops.add(i);
+    build();
+    toEnquiry();
+    return;
+  }
   if (b?.dataset.brief) {
     dossier(+b.dataset.brief, b);
     return;
@@ -511,18 +525,14 @@ document.addEventListener("click", async (e) => {
     case "stop":
       if (stops.has(n)) {
         stops.delete(n);
-        if (visit === n) visit = -1;
       } else stops.add(n);
       build();
       break;
     case "carry":
       stops.add(n);
       build();
-      if (root) {
-        location.hash = "tours";
-        $("#tours").scrollIntoView();
-      } else dossier(matchTour[vibe]);
-
+      if (root) toEnquiry();
+      else dossier(matchTour[vibe]);
       break;
     case "season":
       pin = n;
@@ -541,32 +551,6 @@ document.addEventListener("click", async (e) => {
       vibe = n;
       build();
       break;
-    case "type":
-      type = n;
-      size = [0, 1, 2, 2][n];
-      build();
-      break;
-    case "size":
-      size = n;
-      if (
-        (type === 0 && n !== 0) ||
-        (type === 1 && n !== 1) ||
-        (type > 1 && !n)
-      )
-        type = -1;
-      build();
-      break;
-    case "reset":
-      type = month = size = -1;
-      vibe = 0;
-
-      stops.clear();
-      spot = -1;
-      hotel = visit = -1;
-      picks = ["tuk", "elephant"];
-      build();
-      break;
-
     case "period":
       period = n;
       guide();
@@ -586,60 +570,63 @@ document.addEventListener("click", async (e) => {
       break;
     }
     case "add": {
-      visit = pin;
       stops.add(pin);
-      const [, , , stamp, interest] = sites[visit];
+      const [, , , stamp, interest] = sites[pin];
       const mark = stamp === "surf" ? "boat" : stamp;
       picks = [mark, ...picks.filter((s) => s !== mark).slice(0, 2)];
       vibe = interest;
 
       month = period;
       build();
-      dossier(matchTour[vibe]);
+      if (root) {
+        form?.when(period);
+        toEnquiry();
+      } else dossier(matchTour[vibe]);
       break;
     }
+    case "start":
+      toEnquiry(n);
+      break;
+    case "enquire":
+      toEnquiry();
+      break;
     case "theme":
       dark = !dark;
       save("theme", dark ? "dark" : "light");
       theme();
       break;
-    case "menu":
+    case "menu": {
+      // One sticker per row, in the same order as the navigation.
+      const stickers = ["tuk", "rock", "train", "tea"];
       openPanel(
-        brand +
-          "<nav>" +
-          nav() +
-          button(t("hotels"), "hotels") +
-          "</nav>" +
-          plan() +
-          whats,
+        `<div class="menuPanel">${brand}<nav>` +
+          nav().replaceAll(
+            "<summary>",
+            () => "<summary>" + art(stickers.shift()!),
+          ) +
+          `<a class="menuRow" href="${hotelSite}" target="_blank" rel="noopener noreferrer">${art("hotel")}${t("hotels")}</a>` +
+          `</nav><div class="menuActions">${startPlan()}${whats}</div><a class="menuPhone" href="tel:+94773507005">${icon("phone")} ${phone}</a><div class="menuScene">${art("palm")}${art("elephant")}</div></div>`,
         true,
       );
       break;
+    }
     case "close":
       dialog.close();
-      break;
-    case "hotels":
-      openPanel(
-        art("house") +
-          `<h3>${t("hotels")}</h3><p>${t("stayHint")}</p>` +
-          list("stays")
-            .map((s, i) => button(s, "hotel " + i, "btn"))
-            .join(" "),
-      );
-      break;
-    case "hotel":
-      hotel = n;
-      dossier();
       break;
     case "help":
       openPanel(
         art("tea") +
-          `<h3>${t("concierge")}</h3><time></time><p>${t("ask")}</p>${whats}<p><a href="tel:+94773507005">${phone}</a><br><a href="mailto:${mail}">${mail}</a></p>${plan()}`,
+          `<h3>${t("concierge")}</h3><time></time><p>${t("ask")}</p>${whats}<p><a href="tel:+94773507005">${phone}</a><br><a href="mailto:${mail}">${mail}</a></p>${startPlan()}`,
         true,
       );
       clock();
       break;
     case "art":
+      if (root) {
+        form?.wish(stickerWish[key] ?? "");
+        toEnquiry();
+        break;
+      }
       if (!picks.includes(key)) picks = [key, ...picks.slice(0, 2)];
       dossier();
       break;
@@ -661,10 +648,6 @@ document.addEventListener("change", (e) => {
     $("#language").focus({ preventScroll: true });
     return;
   }
-  if (id === "month") month = +value;
-  else if (id === "interest") vibe = +value;
-  else return;
-  build();
 });
 
 const observer = new IntersectionObserver(

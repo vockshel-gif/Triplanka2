@@ -1,7 +1,7 @@
 import { translate } from "./locale";
 import { media } from "./media";
 import { sites } from "./map";
-import { stops } from "./journeys";
+import { stopNames } from "./journeys";
 import {
   routes,
   hotels,
@@ -50,10 +50,12 @@ export function brief(
       `required min="${min}" max="${max}" value="${n}"`,
     );
   const ops = list("logistics");
+  const marked = stopNames();
   const locations = [
     ...new Set(
       [
         ...sites.map((s) => s[0]),
+        ...marked,
         ...routes.flat().flatMap((r) => r.split(" → ")),
         place,
       ].filter(Boolean),
@@ -62,7 +64,7 @@ export function brief(
   const stage = (s: string) => `<fieldset class="pairs">${s}</fieldset>`;
   open(`<small>Trip Sri Lanka · ${id}</small><h3>${t("dossier")}</h3><form id="brief">
 <div id="first"><h4>01 / 02 · ${t("builder")}</h4>${stage(select(f[0], "tour", names, tour) + select(list("steps")[2], "vibe", list("vibes"), vibe) + num(1, "days", +duration || routes[tour]?.length || 1, 1, 120) + select(f[16], "pace", list("pace"), 1) + num(3, "adults", pax || 2) + num(4, "kids", 0, 0, 20) + field(f[6], "from", "date") + field(f[7], "to", "date") + select(f[18], "stay", [t("any"), ...list("stays"), ...hotels], Math.max(0, [t("any"), ...list("stays"), ...hotels].indexOf(hotel))) + field(f[17], "daily", "number", 'min="0" max="100000" step="0.01"'))}
-<details open><summary>${f[36]}</summary><div class="tags">${locations.map((x, i) => `<label><input name="places" type="checkbox" value="${x}" ${stops.has(i) || route.split(",").includes(x) || x === place ? "checked" : ""}> ${x}</label>`).join("")}</div></details>
+<details open><summary>${f[36]}</summary><div class="tags">${locations.map((x) => `<label><input name="places" type="checkbox" value="${x}" ${marked.includes(x) || route.split(",").includes(x) || x === place ? "checked" : ""}> ${x}</label>`).join("")}</div></details>
 <h4>${f[19]} · 2–3</h4><div id="picks">${stamps.map((s, i) => `<button type="button" data-act="pick ${s}" aria-label="${list("stickers")[i]}" aria-pressed="${marks.includes(s)}"><img src="${media(s + ".png")}" alt=""></button>`).join("")}</div></div>
 <div id="second" hidden><h4>02 / 02 · ${f[20]}</h4>${stage(field(f[8], "customer", "text", 'required autocomplete="name" pattern=".*\\S.*"') + field("Email", "email", "email", 'required autocomplete="email"') + field(f[9], "country", "text", 'required pattern=".*\\S.*"') + field(f[10], "phone", "tel", 'required pattern=".*[0-9].*"') + field(ops[0], "pickup") + field(ops[1], "dropoff") + select(ops[2], "vehicle", [f[27], ops[3], ops[4]], vehicle ? +vehicle - 2 : 0) + '<div class="ages"></div>' + [11, 35, 12, 13, 14, 15].map((i) => field(f[i], "extra" + i)).join(""))}
 <label><input name="consent" type="checkbox" required> ${t("consent")}</label> <a href="${href("privacy-policy")}">${list("sections")[8]} ↗</a></div>

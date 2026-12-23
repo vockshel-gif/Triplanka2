@@ -6,7 +6,7 @@
 }
 summary {
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 800;
 }
 .dropdown summary {
   list-style: none;
@@ -196,7 +196,7 @@ dialog.dossier {
 .pairs label {
   min-width: 0;
   font-size: 0.93rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 #summary {
   white-space: pre-wrap;
@@ -212,7 +212,7 @@ dialog.dossier {
 }
 #brief [role="alert"] {
   color: var(--ink);
-  font-weight: bold;
+  font-weight: 800;
 }
 footer .footerGrid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
@@ -349,4 +349,185 @@ footer .copyright {
   font-size: 0.86rem;
   text-transform: none;
   letter-spacing: normal;
+}
+
+/* Team portraits, styled like the taped photos in the album */
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 38px 22px;
+  list-style: none;
+  padding: 0;
+  margin: 44px 0;
+}
+.people li {
+  position: relative;
+  box-sizing: border-box;
+  width: calc((100% - 88px) / 5);
+  padding: 12px 12px 18px;
+  text-align: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 3px 4px var(--ink);
+  transform: rotate(-1.2deg);
+}
+.people li:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+.people li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: calc(50% - 36px);
+  width: 72px;
+  height: 24px;
+  background: #e9c777d9;
+  transform: rotate(-3deg);
+}
+.people img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  box-sizing: border-box;
+  border: 1.5px solid var(--ink);
+}
+.people h3 {
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 14px 0 6px;
+}
+.people p {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .people li {
+    width: calc((100% - 44px) / 3);
+  }
+}
+@media (max-width: 600px) {
+  .people {
+    gap: 30px 14px;
+  }
+  .people li {
+    width: calc((100% - 14px) / 2);
+    padding: 9px 9px 14px;
+  }
+  .people h3 {
+    font-size: 17px;
+  }
+  .people p {
+    font-size: 14px;
+  }
+}
+
+/* Slide-out menu */
+.drawer:has(.menuPanel) {
+  padding: 20px 22px 0;
+}
+.menuPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.menuPanel .brand {
+  align-self: start;
+}
+.drawer .menuPanel nav {
+  align-items: stretch;
+  gap: 11px;
+  margin: 20px 0;
+  font-size: 19px;
+  white-space: normal;
+}
+.menuPanel nav > .dropdown,
+.menuPanel .menuRow {
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 2px 3px var(--ink);
+}
+.menuPanel summary,
+.menuPanel .menuRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 60px;
+  padding: 7px 16px 7px 12px;
+  text-align: left;
+}
+.menuPanel nav img {
+  width: 74px;
+  height: 50px;
+  object-fit: contain;
+  flex: none;
+}
+.menuPanel summary::after,
+.menuPanel .menuRow::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  flex: none;
+  border: solid var(--teal);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.menuPanel .menuRow::after {
+  transform: rotate(-45deg);
+}
+.menuPanel .dropdown[open] > summary {
+  text-decoration: none;
+}
+.menuPanel .dropdown[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+.menuPanel :is(summary, .menuRow):hover {
+  color: var(--teal);
+}
+.menuPanel .dropdown > div {
+  margin: 0 12px 10px;
+  padding: 8px 0 0;
+  min-width: 0;
+  border-top: 1.5px dashed var(--teal);
+  border-radius: 0;
+  background: none;
+  font-size: 16px;
+}
+.menuActions {
+  display: grid;
+  gap: 12px;
+}
+.drawer .menuActions .btn {
+  justify-content: center;
+  margin: 0;
+}
+.menuPhone {
+  align-self: center;
+  margin: 18px 0 0;
+}
+.menuScene {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: auto -22px 0;
+  padding: 24px 26px 0;
+  border-bottom: 16px solid #95bf90;
+}
+.menuScene img {
+  width: 74px;
+  margin-bottom: -5px;
+}
+.menuScene img + img {
+  width: 128px;
 }

@@ -1,13 +1,14 @@
 import { media } from "./media";
 import geometry from "./geography.json";
 import { sites } from "./map";
+import { heritage, nearestSite, towns } from "./towns";
 import { translate } from "./locale";
 type Art = (key: string) => string;
 const options = [
   [1, 5, 4],
   [6, 10],
   [0, 6, 9],
-  [2, 7, 0],
+  [2, 24, 22, 7, 25, 26, 27, 9, 28, 0],
   [1, 3, 5],
   [9, 3],
   [4, 2, 3],
@@ -15,8 +16,26 @@ const options = [
 const photos = [3, 2, 0, 10, 9, 4, 5, 8, -1, 6, 7];
 const coastline = geometry.districts.map((d) => d.path).join("");
 export const stops = new Set<number>();
+export const stopNames = () => [...stops].map((i) => towns[i]);
 export const current = (vibe: number, place: number) =>
   options[vibe].includes(place) ? place : options[vibe][0];
+// Map stickers that sit away from their place, as [x, y]. Culture has two tidy columns.
+const labels: Record<number, Record<number, [number, number?]>> = {
+  2: { 6: [45], 9: [-45] },
+  3: {
+    24: [188, 62],
+    26: [188, 178],
+    7: [188, 294],
+    27: [188, 410],
+    0: [188, 526],
+    25: [472, 62],
+    22: [472, 178],
+    2: [472, 294],
+    9: [472, 410],
+    28: [472, 526],
+  },
+  5: { 9: [-61], 3: [61] },
+};
 export function explore(
   lang: string,
   vibe: number,
@@ -27,52 +46,39 @@ export function explore(
   const list = (k: string) => translate(lang, k).split(";"),
     words = list("exploring");
   const n = current(vibe, place),
-    site = sites[n],
+    site = sites[nearestSite(n)],
     choices = options[vibe];
   const { west, north, scale, ratio } = geometry.projection;
   const located = choices.map((i) => {
-    const [, lon, lat] = sites[i],
+    const [lon, lat] = heritage[towns[i]] ?? [sites[i][1], sites[i][2]],
       x = (lon - west) * scale * ratio,
-      y = (north - lat) * scale;
-    const offset =
-      vibe === 3
-        ? i === 7
-          ? -65
-          : i === 2
-            ? 65
-            : 0
-        : vibe === 5
-          ? i === 9
-            ? -61
-            : 61
-          : vibe === 2
-            ? i === 6
-              ? 45
-              : i === 9
-                ? -45
-                : 0
-            : 0;
-    return { i, x, y, tx: x + offset };
+      y = (north - lat) * scale,
+      [a, b] = labels[vibe]?.[i] ?? [0];
+    return { i, x, y, tx: b === undefined ? x + a : a, ty: b ?? y };
   });
   const leaders = located
     .filter((d) => d.x !== d.tx)
     .map(
-      ({ x, y, tx }) =>
-        `<path d="M${x} ${y}H${tx}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="#2b2623"/>`,
+      ({ i, x, y, tx, ty }) =>
+        `<path class="${i === n ? "chosen" : ""}" d="M${x} ${y}L${tx} ${ty}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="#2b2623"/>`,
     )
     .join("");
-  const marker = ({ i, tx, y }: (typeof located)[number]) => {
-    const [name, , , s] = sites[i];
-    return `<button data-act="spot ${i}" aria-label="${name}" aria-pressed="${i === n}" style="left:${(tx - 150) / 3.6}%;top:${y / 5.8}%">${art(i === 10 ? "leopard" : s)}</button>`;
+  const marker = ({ i, tx, ty }: (typeof located)[number]) => {
+    const stamp = heritage[towns[i]]?.[2] ?? (i === 10 ? "leopard" : sites[i][3]);
+    return `<button data-act="spot ${i}" aria-label="${towns[i]}" title="${towns[i]}" aria-pressed="${i === n}" style="left:${(tx - 150) / 3.6}%;top:${ty / 5.8}%">${art(stamp)}</button>`;
   };
-  return `<div class="explorer"><div class="window"><img loading="lazy" width="1100" height="780" src="${media(photos[n] + ".jpg")}" alt="${list("placeAlt")[n]}"><span>${list("regions")[site[5]]}</span></div>
- <div class="spot"><div class="destTabs">${choices.map((i) => `<button data-act="spot ${i}" aria-pressed="${n === i}">${sites[i][0]}</button>`).join("")}</div>
- <div class="spotBody"><div><small>${list("vibes")[vibe]}</small><h3>${site[0]}</h3><p>${list("activities")[n]} ${list("extras")[n]}</p>
+  const extraPlace = n >= sites.length;
+  const picture = extraPlace
+    ? towns[n].split(" ")[0].toLowerCase() + ".webp"
+    : photos[n] + ".jpg";
+  return `<div class="explorer"><div class="window"><img loading="lazy" width="1100" height="780" src="${media(picture)}" alt="${extraPlace ? towns[n] : list("placeAlt")[n]}"><span>${list("regions")[site[5]]}</span></div>
+ <div class="spot"><div class="destTabs">${choices.map((i) => `<button data-act="spot ${i}" aria-pressed="${n === i}">${towns[i]}</button>`).join("")}</div>
+ <div class="spotBody"><div><small>${list("vibes")[vibe]}</small><h3>${towns[n]}</h3><p>${extraPlace ? list("townNotes")[n - sites.length] : list("activities")[n] + " " + list("extras")[n]}</p>
  <b>${words[3]} · ${months[site[9] - 1]} – ${months[site[10] - 1]}</b></div>
- <div class="mini" role="group" aria-label="${words[4]}"><svg viewBox="150 0 360 580" aria-hidden="true"><path d="${coastline}" fill-rule="evenodd"/><image width="600" height="580" href="${geometry.terrain}"/>${leaders}</svg>${located.map(marker).join("")}</div>
+ <div class="mini${choices.length > 3 ? " busy" : ""}" role="group" aria-label="${words[4]}"><svg viewBox="150 0 360 580" aria-hidden="true"><path d="${coastline}" fill-rule="evenodd"/><image width="600" height="580" href="${geometry.terrain}"/>${leaders}</svg>${located.map(marker).join("")}</div></div>
  <div class="spotTools"><button class="btn" data-act="stop ${n}" aria-pressed="${stops.has(n)}">${stops.has(n) ? "✓ " + words[2] : "+ " + words[1]}</button>
- <button class="link" data-act="season ${n}">${words[6]} ↗</button></div></div></div>
- <div class="itinerary"><div><strong>${words[0]}</strong><div class="stopList">${stops.size ? [...stops].map((i) => `<button data-act="stop ${i}" aria-label="${words[2]} ${sites[i][0]}">${sites[i][0]} ×</button>`).join("") : site[0]}</div></div>
+ <button class="link" data-act="season ${nearestSite(n)}">${words[6]} ↗</button></div></div></div>
+ <div class="itinerary"><div><strong>${words[0]}</strong><div class="stopList">${stops.size ? [...stops].map((i) => `<button data-act="stop ${i}" aria-label="${words[2]} ${towns[i]}">${towns[i]} ×</button>`).join("") : towns[n]}</div></div>
  <button class="btn coral" data-act="carry ${n}">${translate(lang, "build")} →</button></div>`;
 }
 const positions = [0, 0];

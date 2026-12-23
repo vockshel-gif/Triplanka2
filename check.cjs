@@ -64,15 +64,32 @@ const { pathToFileURL } = require("node:url");
         await p.locator(id + ' [data-open="0"]').click();
         await p.keyboard.press("Escape");
       }
+      await click("start 2");
+      assert.equal(await p.locator("[data-kind]").count(), 4);
+      await p.click('[data-dream="1"]');
+      await p.click('[data-kind="1"]');
+      await p.click('[data-dream="12"]');
+      await p.click("[data-next]");
+      for (const i of [6, 1]) await p.click('[data-ask="' + i + '"]');
+      await p.fill("#passName", "Sample & Guest");
+      const sent = new URL(await p.getAttribute("#passChat", "href"));
+      assert.equal(sent.pathname, "/94773507005");
+      for (const part of ["Family", "Ancient Anuradhapura, Leopards", "July", "8–10 days", "Sample & Guest"])
+        assert.ok(sent.searchParams.get("text").includes(part), part);
+      assert.ok((await p.getAttribute("#passMail", "href")).startsWith("mailto:serenev@sltnet.lk?"));
+      assert.match(await p.innerText(".stubRows"), /Leopards/);
+      // One form only: no second trip builder, no pop-up planner.
+      assert.equal(await p.locator('#types,#sizes,main [data-act="plan"]').count(), 0);
       await click("vibe 1");
       await click("spot 10");
       await click("stop 10");
       await click("carry 10");
-      assert.match(await p.innerText("#quote"), /Yala/);
-      await click("plan");
-      assert.match(await p.innerText("#summary"), /Yala/);
-      await p.keyboard.press("Escape");
-      await click("reset");
+      assert.match(await p.innerText(".picked"), /Yala/);
+      assert.equal(await p.locator("#quote > div").count(), 3);
+      await click("vibe 3");
+      assert.equal(await p.locator(".destTabs button").count(), 10);
+      await click("spot 24");
+      assert.equal(await p.innerText(".spotBody h3"), "Anuradhapura");
       assert.equal(await p.locator(".belt article").count(), 14);
       await p.click('[data-move="1"]');
       await p.locator(".viewport").press("ArrowRight");
@@ -101,9 +118,8 @@ const { pathToFileURL } = require("node:url");
             .map((e) => [e.className, e.scrollWidth, e.clientWidth]),
         );
         assert.deepEqual(overflow, []);
-        await click("plan");
-        assert.ok(await p.isVisible("#brief"));
-        await p.keyboard.press("Escape");
+        await click("enquire");
+        assert.ok(await p.isVisible(".question h3"));
       }
       await p.selectOption("#language", "fr");
       await p.reload();
@@ -139,32 +155,17 @@ const { pathToFileURL } = require("node:url");
       );
       await p.screenshot({ path: width + "night.jpg" });
       await click("add");
-      assert.match(await p.innerText("#summary"), /Yala/);
-      await p.keyboard.press("Escape");
-      for (let s of [
-        "next",
-        "next",
-        "vibe 3",
-        "type 2",
-        "size 0",
-        "size 2",
-        "size 1",
-        "reset",
-        "plan",
-        "pick whale",
-      ])
-        await click(s);
-      await p.fill("#from", "2027-03-10");
-      await p.fill("#to", "2027-03-22");
-      assert.match(await p.innerText("#summary"), /2027-03-22/);
-      await p.keyboard.press("Escape");
+      assert.match(await p.innerText(".picked"), /Yala/);
+      for (let s of ["next", "next", "vibe 3"]) await click(s);
       await click("help");
       await click("close");
       if (width === 390) {
         await click("menu");
-        await click("hotels");
-      } else await click("plan");
-      if (width === 390) await click("hotel 1");
+        assert.match(
+          await p.getAttribute("dialog a.menuRow", "href"),
+          /^https:\/\/sites\.google\.com\/view\/tripsrilanka/,
+        );
+      } else await click("enquire");
       await p.keyboard.press("Escape");
       assert.deepEqual(
         await p.evaluate(() =>
@@ -182,6 +183,27 @@ const { pathToFileURL } = require("node:url");
           }),
         );
       });
+      const broken = await p.evaluate(() =>
+        [...document.images].filter((i) => !i.naturalWidth).length,
+      );
+      assert.equal(broken, 0);
+      // The detailed planner stays on the inner pages.
+      await p.goto(
+        pathToFileURL("Trip Sri Lanka.html").href + "?page=destinations/anuradhapura",
+      );
+      for (const lang of ["fr", "ru", "it", "es", "en"]) {
+        await p.selectOption("#language", lang);
+        await click("plan");
+        assert.ok(await p.isVisible("#brief"));
+        await p.keyboard.press("Escape");
+      }
+      await click("plan");
+      assert.match(await p.innerText("#summary"), /Yala/);
+      await click("pick whale");
+      await p.fill("#from", "2027-03-10");
+      await p.fill("#to", "2027-03-22");
+      assert.match(await p.innerText("#summary"), /2027-03-22/);
+      await p.keyboard.press("Escape");
       console.log(
         width,
         errors,

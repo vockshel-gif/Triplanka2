@@ -9,7 +9,7 @@
   --coral: #df6b57;
   color: var(--ink);
   font:
-    500 17px/1.55 "DM Sans",
+    600 17px/1.55 Nunito,
     sans-serif;
   background: var(--paper);
 }
@@ -36,7 +36,7 @@ input {
 a,
 button {
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 button {
@@ -98,7 +98,7 @@ nav :hover {
   color: var(--teal);
 }
 .brand {
-  font: 800 29px Fraunces;
+  font: 900 29px Nunito;
   letter-spacing: -1.6px;
   white-space: nowrap;
   gap: 8px;
@@ -148,7 +148,7 @@ small {
   font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 2px;
-  font-weight: 700;
+  font-weight: 800;
   color: #266c70;
 }
 .eyebrow {
@@ -169,16 +169,17 @@ small {
 h1,
 h2,
 h3 {
-  font: 800 clamp(72px, 7.95vw, 113px)/0.97 Fraunces;
-  letter-spacing: -0.062em;
+  font: 900 clamp(68px, 7.5vw, 107px)/1 Nunito;
+  letter-spacing: -0.035em;
   position: relative;
 }
 h1 {
-  margin: 22px 0 37px;
+  margin: 22px 0 46px;
   width: fit-content;
 }
 em {
-  font-weight: 700;
+  font-style: normal;
+  font-weight: inherit;
   color: var(--teal);
   position: relative;
 }
@@ -233,9 +234,9 @@ em svg {
 }
 .sun {
   position: absolute;
-  width: 16%;
-  right: -9%;
-  bottom: 11%;
+  width: 14%;
+  right: -14%;
+  bottom: 14%;
 }
 .album {
   position: relative;
@@ -287,7 +288,7 @@ em svg {
   align-items: center;
   gap: 8px;
   height: 13%;
-  font: 700 clamp(20px, 2.1vw, 32px) Caveat;
+  font: 800 clamp(14px, 1.35vw, 21px) Nunito;
 }
 .photo:after {
   content: "";
@@ -484,7 +485,7 @@ input {
   margin-bottom: 4px;
 }
 #quote b {
-  font: 800 28px Fraunces;
+  font: 900 28px Nunito;
   color: var(--teal);
 }
 
@@ -695,7 +696,7 @@ button:disabled {
   }
   h1 {
     font-size: 16vw;
-    margin-block: 13px 22px;
+    margin-block: 13px 32px;
   }
   .intro p {
     font-size: 16px;
@@ -808,7 +809,17 @@ button:disabled {
 }
 @media (max-width: 560px) {
   .photo span {
-    font-size: 3.8vw;
+    font-size: 3.1vw;
+    line-height: 1.15;
+    text-align: center;
+    padding-inline: 27% 17%;
+  }
+  .photo span i {
+    display: none;
+  }
+  .sun {
+    width: 12%;
+    right: -11%;
   }
 }
 html {
@@ -843,7 +854,7 @@ header nav {
   position: relative;
   gap: 5px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .language select {
@@ -927,12 +938,9 @@ html:not([lang="en"]) h1 {
   font-size: clamp(54px, 6vw, 86px);
 }
 html:not([lang="en"]) .sun {
-  right: -9%;
-  width: 13%;
+  right: -13%;
+  width: 12%;
   bottom: 47%;
-}
-html[lang="ru"] :is(h1, h2, h3, .brand) {
-  font-family: Georgia, serif;
 }
 html[lang="ru"] h1 {
   font-size: clamp(55px, 6.8vw, 90px);
@@ -976,7 +984,7 @@ html[lang="ru"] h1 {
 }
 figcaption {
   text-align: center;
-  font: 700 28px Caveat;
+  font: 800 21px Nunito;
   padding-top: 8px;
 }
 #about p {
@@ -1146,10 +1154,10 @@ html[data-theme="dark"] {
     gap: 10px;
   }
   html:not([lang="en"]) .photo span {
-    font-size: 3.4vw;
+    font-size: 2.8vw;
   }
-  #tours select {
-    max-width: 100%;
+  html:not([lang="en"]) .sun {
+    right: -9%;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -1336,7 +1344,7 @@ header [aria-current] {
   align-items: center;
   gap: 10px;
   text-align: left;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
   padding: 8px 10px;
   border-radius: 12px;
@@ -1369,39 +1377,78 @@ header [aria-current] {
 }
 .zone {
   fill: var(--zone);
-  stroke: #445c47;
-  stroke-width: 1;
+  stroke: #fffaf0;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
   cursor: pointer;
+  transition: fill 0.2s;
+}
+.shallows,
+.shore {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 26;
+  stroke-linejoin: round;
+  opacity: 0.4;
+}
+[data-theme="dark"] .shallows {
+  opacity: 0.13;
+}
+.shore {
+  stroke: #2b2623;
+  stroke-width: 5;
+  opacity: 1;
+}
+.relief {
+  opacity: 0.6;
+  filter: blur(1px);
+}
+.compass circle {
+  fill: #faf7f0;
+  stroke: #2b2623;
+  stroke-width: 1.5;
+}
+.compass path {
+  fill: #2b2623;
+}
+.compass .north {
+  fill: #d2604c;
+}
+.compass text {
+  fill: currentColor;
+  font-weight: 800;
+  font-size: 15px;
 }
 .z0 {
-  --zone: #f6ce89;
+  --zone: #f6d798;
 }
 .z1 {
-  --zone: #edad95;
+  --zone: #f0b9a4;
 }
 .z2 {
-  --zone: #c2d790;
+  --zone: #cfdfa4;
 }
 .z3 {
-  --zone: #8abd92;
+  --zone: #9fcaa4;
 }
 .z4 {
-  --zone: #dcb4c9;
+  --zone: #dcbfd3;
 }
-.zone.current,
 .zone:hover {
-  stroke: #272923;
-  stroke-width: 2.3;
-  filter: saturate(1.5);
+  filter: saturate(1.35);
 }
-.zone:not(.current) {
-  opacity: 0.76;
+.zone.current {
+  stroke: #2b2623;
+  stroke-width: 2.5;
+  filter: saturate(1.7) brightness(0.97);
 }
-.leader path {
+.leader .line {
   stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-dasharray: 5 4;
+  stroke-width: 1.5;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
   fill: none;
+  opacity: 0.75;
   pointer-events: none;
 }
 .leader circle {
@@ -1410,16 +1457,27 @@ header [aria-current] {
   fill: #faf7f0;
   cursor: pointer;
 }
-.leader.chosen path {
-  stroke-width: 3;
-  stroke-dasharray: none;
-}
-.leader.chosen circle {
+.leader circle:hover {
   fill: #e9b949;
 }
+.leader.chosen .line {
+  stroke-width: 2.8;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+.marker {
+  fill: #df6b57;
+  stroke: #2b2623;
+  stroke-width: 2;
+}
+.leader .eye {
+  stroke-width: 1.5;
+  pointer-events: none;
+}
 .callout {
+  --size: clamp(38px, 3.6vw, 52px);
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, calc(var(--size) / -2));
   display: grid;
   justify-items: center;
   gap: 2px;
@@ -1428,7 +1486,8 @@ header [aria-current] {
   line-height: 1.15;
 }
 .callout img {
-  width: clamp(32px, 3.1vw, 46px);
+  box-sizing: border-box;
+  width: var(--size);
   aspect-ratio: 1;
   object-fit: contain;
   background: #faf7f0;
@@ -1442,7 +1501,8 @@ header [aria-current] {
   color: var(--ink);
   border: 1px solid;
   border-radius: 14px;
-  padding: 3px 7px;
+  padding: 2px 8px;
+  margin-top: -5px;
   white-space: nowrap;
 }
 .callout.prime span:before {
@@ -1458,7 +1518,7 @@ header [aria-current] {
   color: #2b2623;
 }
 .callout:is(:hover, :active) {
-  transform: translate(-50%, -50%) scale(1.05);
+  transform: translate(-50%, calc(var(--size) / -2)) scale(1.05);
 }
 .key,
 .zoneKeys {
@@ -1476,8 +1536,9 @@ header [aria-current] {
   display: flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid transparent;
-  padding: 6px 9px;
+  border: 1px solid #2b262338;
+  background: #ffffff4d;
+  padding: 5px 10px;
   border-radius: 18px;
 }
 .zoneKeys button[aria-pressed="true"] {
@@ -1491,6 +1552,21 @@ header [aria-current] {
   height: 14px;
   border: 1px solid #243634;
   border-radius: 50%;
+}
+[data-theme="dark"] .zoneKeys button:not([aria-pressed="true"]) {
+  border-color: #faf3df4d;
+  background: none;
+}
+.key {
+  margin-top: 6px;
+}
+.key .height {
+  display: inline-block;
+  width: 20px;
+  height: 11px;
+  vertical-align: -1px;
+  background: #4f7f60;
+  clip-path: polygon(0 100%, 32% 25%, 48% 60%, 68% 0, 100% 100%);
 }
 .credits {
   margin: 20px auto;
@@ -1522,7 +1598,7 @@ header [aria-current] {
   box-shadow: 2px 2px;
 }
 .storyControls span {
-  font-weight: 700;
+  font-weight: 800;
   min-width: 75px;
 }
 .viewport {
@@ -1552,9 +1628,9 @@ header [aria-current] {
 }
 
 blockquote {
-  font: italic 700 clamp(24px, 2vw, 31px)/1.1 Fraunces;
+  font: 800 clamp(20px, 1.7vw, 26px)/1.25 Nunito;
   margin: 22px 0 0;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 .byline {
   width: 100%;
@@ -1629,12 +1705,14 @@ blockquote {
     font-size: 10px;
     gap: 1px;
   }
+  .callout {
+    --size: 30px;
+  }
   .callout img {
-    width: 28px;
-    padding: 1px;
+    padding: 2px;
   }
   .callout span {
-    padding: 2px 4px;
+    padding: 1px 5px;
   }
   .zoneKeys {
     gap: 3px;
@@ -1667,7 +1745,7 @@ blockquote {
 }
 @media (prefers-reduced-motion: reduce) {
   .callout:hover {
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, calc(var(--size) / -2));
   }
 }
 /* Suitcase identity */
@@ -1688,8 +1766,18 @@ footer .brand img {
   width: 98px;
   height: 54px;
 }
-[data-theme="dark"] :is(.brand img, .secondary) {
+[data-theme="dark"] .secondary {
   filter: brightness(0) invert(95%) sepia(15%);
+}
+/* The client's original logo, never recoloured. It is a JPEG on white, so it sits on a white sticker. */
+.brand img,
+.flagship {
+  box-sizing: border-box;
+  background: white;
+  border-radius: 12px;
+}
+.brand img {
+  padding: 6px 9px;
 }
 .flagship {
   position: absolute;
@@ -1697,6 +1785,7 @@ footer .brand img {
   width: 34%;
   top: -6%;
   left: 33%;
+  padding: 8px 11px;
   transform: rotate(-6deg);
   filter: drop-shadow(1px 4px 2px #261a1344);
 }
@@ -1739,7 +1828,7 @@ footer .brand img {
   padding: 5px 14px;
   border-radius: 18px;
   background: var(--card);
-  font-weight: 700;
+  font-weight: 800;
 }
 .spot {
   padding: clamp(18px, 2.4vw, 38px);
@@ -1836,6 +1925,31 @@ footer .brand img {
 }
 #tours {
   margin-top: 50px;
+}
+#tours h2 {
+  margin: 10px 0 18px;
+}
+#tours .route {
+  font-weight: 800;
+}
+#tours #quote > div {
+  padding: 9px 0;
+  border-bottom: 1.5px dashed;
+}
+#tours > div:first-child {
+  align-self: center;
+}
+/* The culture map has ten places in two columns beside the island. */
+.mini.busy {
+  max-width: 250px;
+}
+.mini.busy button {
+  width: 36px;
+  transform: translate(-50%, -50%);
+}
+.mini.busy path.chosen {
+  stroke: #b3402f;
+  stroke-width: 5;
 }
 #travelers {
   padding-bottom: 10px;
@@ -1938,7 +2052,7 @@ footer .brand img {
   justify-content: center;
   gap: 18px;
   margin: 24px auto 14px;
-  font-weight: bold;
+  font-weight: 800;
 }
 .bookTools button {
   width: 42px;
@@ -2268,7 +2382,19 @@ footer .copyright {
   .mini button:hover {
     transform: translate(-50%, -66%);
   }
+  .mini.busy button:hover {
+    transform: translate(-50%, -50%);
+  }
   .memory button:hover {
     transform: none;
+  }
+}
+/* The culture map needs a full row on narrow screens. */
+@media (max-width: 1100px) {
+  .spotBody:has(.busy) {
+    grid-template-columns: 1fr;
+  }
+  .spotBody .mini.busy {
+    max-width: 230px;
   }
 }

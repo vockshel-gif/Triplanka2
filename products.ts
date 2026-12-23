@@ -31,6 +31,8 @@ export const drives = [
 export const rates: Record<number, number> = { 1: 1620, 2: 1440, 6: 1380 };
 export const validUntil = "2027-12-31";
 export const matchTour = [1, 2, 0, 3, 5, 4, 2];
+export const hotelSite =
+  "https://sites.google.com/view/tripsrilanka?usp=sharing";
 export const hotels = [
   "Negombo · Grandeeza ★★★★",
   "Dambulla · Jetwing Lake ★★★★★",

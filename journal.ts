@@ -1,6 +1,7 @@
 import { photography, vehicleArt } from "./photography";
 import { translate } from "./locale";
 import { sites } from "./map";
+import { heritage, nearestSite, towns } from "./towns";
 import { media } from "./media";
 import {
   href,
@@ -10,6 +11,7 @@ import {
   chosen,
   slugs,
   hotels,
+  hotelSite,
   drives,
   routes,
   nights,
@@ -17,21 +19,6 @@ import {
   rates,
 } from "./products";
 import geometry from "./geography.json";
-export const extra = [
-  "Ella",
-  "Udawalawe",
-  "Pinnawala",
-  "Peradeniya",
-  "Horton Plains",
-  "Ramboda Falls",
-  "Weligama",
-  "Pasikuda",
-  "Negombo",
-  "Bentota",
-  "Polonnaruwa",
-  "Wadduwa",
-];
-const towns = [...sites.map((x) => x[0]), ...extra];
 const keys = [
   "",
   "our-team",
@@ -67,13 +54,25 @@ const keys = [
   "travel-guide/accessibility",
 ];
 const related = [
-  1, 1, 3, 0, 1, 1, 2, 3, 2, 0, 2, 0, 5, 2, 3, 3, 0, 0, 1, 0, 0, 4, 3, 4,
+  1, 1, 3, 0, 1, 1, 2, 3, 2, 0, 2, 0, 5, 2, 3, 3, 0, 0, 1, 0, 0, 4, 3, 4, 3, 3,
+  3, 3, 0,
 ];
 const neighbours = [
   1, 0, 7, 12, 10, 8, 2, 2, 5, 15, 4, 9, 3, 18, 9, 9, 3, 3, 1, 7, 11, 0, 2, 11,
+  25, 24, 24, 7, 10,
 ];
 
 export const guideKey = "travel-guide/island-by-the-month";
+// Name and index into the translated "roles" list.
+const team: [string, number][] = [
+  ["Susan Eardly", 0],
+  ["Dinesh Pathirana", 1],
+  ["Pavani Imeshika", 2],
+  ["Tharushi Kavindya", 3],
+  ["Nethmi Nuhansi", 4],
+  ["Bimali Wijebandara", 4],
+  ["Anjana Dissanayake", 4],
+];
 const coords: Record<string, number[]> = {
   Airport: [79.88, 7.18],
   Negombo: [79.84, 7.21],
@@ -81,8 +80,10 @@ const coords: Record<string, number[]> = {
   Ella: [81.05, 6.87],
   Weligama: [80.43, 5.97],
   Bentota: [80, 6.42],
-  Polonnaruwa: [81, 7.94],
   Wadduwa: [79.93, 6.67],
+  ...Object.fromEntries(
+    Object.entries(heritage).map(([name, [lon, lat]]) => [name, [lon, lat]]),
+  ),
 };
 function trace(route: string[]) {
   const { west, north, scale, ratio } = geometry.projection;
@@ -124,8 +125,11 @@ export function book(lang: string) {
   });
   towns.forEach((x) => (titles[detail(x)] = x));
   names.forEach((x, i) => (titles[product(i)] = x));
+  // Links labelled "Hotels" open the client's own booking page.
   const a = (key: string, title = titles[key]) =>
-    `<a href="${href(key)}">${title}</a>`;
+    key === "hotels" && title === titles.hotels
+      ? `<a href="${hotelSite}" target="_blank" rel="noopener noreferrer">${title}</a>`
+      : `<a href="${href(key)}">${title}</a>`;
   const group = (items: string[]) => items.map((x) => a(x)).join("");
   const menus = [
     [
@@ -140,9 +144,15 @@ export function book(lang: string) {
       "attractions",
       "hotels",
       "experiences",
-      ...["Sigiriya", "Ella", "Galle", "Yala", "Jaffna", "Arugam Bay"].map(
-        detail,
-      ),
+      ...[
+        "Sigiriya",
+        "Anuradhapura",
+        "Ella",
+        "Galle",
+        "Yala",
+        "Jaffna",
+        "Arugam Bay",
+      ].map(detail),
     ],
     ["travel-guide", guideKey, keys[6], ...keys.slice(15, 20), "faq"],
     [
@@ -285,8 +295,7 @@ export function book(lang: string) {
   function content() {
     if (chosen >= 0) return plan(chosen);
     if (dest >= 0) {
-      const k =
-          dest < 12 ? dest : [3, 10, 9, 9, 3, 3, 1, 7, 11, 0, 2, 11][dest - 12],
+      const k = nearestSite(dest),
         site = sites[k],
         months = [site[9], site[10]].map((n) =>
           new Date(2027, n - 1).toLocaleString(lang, { month: "long" }),
@@ -399,23 +408,22 @@ export function book(lang: string) {
       case "our-team":
         return (
           "<p>" +
-          t("archive") +
-          " · " +
-          f[27] +
+          t("bio") +
           "</p>" +
-          grid(
-            [
-              "Susan Eardly",
-              "Dinesh Pathirana",
-              "Maria Lax",
-              "Delisha Munasinghe",
-              "Himaya",
-              "Pavani Katulanda",
-              "Tharushi",
-            ]
-              .map((x, i) => tile("<h3>" + x + "</h3>" + a("contact")))
-              .join(""),
-          )
+          [team.slice(0, 2), team.slice(2)]
+            .map(
+              (row) =>
+                '<ul class="people">' +
+                row
+                  .map(
+                    ([name, role]) =>
+                      `<li><img src="${media("team-" + name.toLowerCase().replace(" ", "-") + ".webp")}" alt="${name}" width="400" height="500"><h3>${name}</h3><p>${ls("roles")[role]}</p></li>`,
+                  )
+                  .join("") +
+                "</ul>",
+            )
+            .join("") +
+          chips(["contact", "about", "reviews"])
         );
       case "faq":
         return search + faqs + chips(["contact", "tours"]);

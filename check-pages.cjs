@@ -5,7 +5,12 @@ const fs = require("node:fs");
 (async () => {
   if (!process.argv.includes("--live")) await require("./matrix.cjs")();
   const live = process.argv.includes("--live");
-  const base = "https://remithaimethu-cmd.github.io/blah-blaahh/";
+  // The address this build was made for.
+  const base = fs
+    .readFileSync("robots.txt", "utf8")
+    .split("Sitemap: ")[1]
+    .trim()
+    .replace("sitemap.xml", "");
   const browser = await chromium.launch({ channel: "chrome" });
   try {
     for (const width of [390, 1440]) {
@@ -36,8 +41,7 @@ const fs = require("node:fs");
       await p.click('[data-act="period 5"]');
       await p.click('[data-act="pin 10"]');
       await p.click('[data-act="add"]');
-      assert.match(await p.innerText("#summary"), /Yala/);
-      await p.keyboard.press("Escape");
+      assert.match(await p.innerText(".picked"), /Yala/);
       await p.evaluate(async () => {
         await document.fonts.ready;
         await Promise.all(

@@ -1,4 +1,18 @@
 {
+  "anuradhapura": {
+    "source": "https://commons.wikimedia.org/wiki/File:SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg",
+    "author": "A.Savin",
+    "license": "https://artlibre.org/licence/lal/en/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/04/SL_Anuradhapura_asv2020-01_img11_Ruwanwelisaya_Stupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true
+  },
+  "avukana": {
+    "source": "https://commons.wikimedia.org/wiki/File:Buda_de_Avukana_-_01.jpg",
+    "author": "Carlos Delgado",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Buda_de_Avukana_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true
+  },
   "bentota": {
     "source": "https://commons.wikimedia.org/wiki/File:Sri_Lanka%2C_Bentota%2C_beach_%282%29.JPG",
     "author": "Vincent van Zeijst",
@@ -10,6 +24,38 @@
     "author": "Charaka Ranasinghe",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Independence_Commemoration_Hall.jpg/500px-Independence_Commemoration_Hall.jpg"
+  },
+  "dream-adams-peak": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sunrise_from_the_top_of_Sri_Pada_(Adam%27s_Peak)_Sri_Lanka.jpg",
+    "author": "Eli Solidum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Sunrise_from_the_top_of_Sri_Pada_%28Adam%27s_Peak%29_Sri_Lanka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true,
+    "title": "Adam’s Peak"
+  },
+  "dream-perahera": {
+    "source": "https://commons.wikimedia.org/wiki/File:Elephants_of_Kandy_Esala_Perahera_(2).jpg",
+    "author": "Daniel Liabeuf",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/78/Elephants_of_Kandy_Esala_Perahera_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true,
+    "title": "Kandy Esala Perahera"
+  },
+  "dream-rainforest": {
+    "source": "https://commons.wikimedia.org/wiki/File:SL_Sinharaja_Forest_asv2020-01_img08.jpg",
+    "author": "A.Savin",
+    "license": "https://artlibre.org/licence/lal/en/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/SL_Sinharaja_Forest_asv2020-01_img08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true,
+    "title": "Sinharaja"
+  },
+  "dream-whales": {
+    "source": "https://commons.wikimedia.org/wiki/File:20160130_Sri_Lanka_4250_crop_Indian_Ocean_sRGB_(25470330370).jpg",
+    "author": "Dan Lundberg",
+    "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/21/20160130_Sri_Lanka_4250_crop_Indian_Ocean_sRGB_%2825470330370%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true,
+    "title": "Whale watching"
   },
   "horton": {
     "source": "https://commons.wikimedia.org/wiki/File:SL_Horton_Plains_NP_asv2020-01_img15.jpg",
@@ -46,6 +92,27 @@
     "author": "Michael Kan",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Jaffna_fort_entrance.jpg/250px-Jaffna_fort_entrance.jpg"
+  },
+  "kataragama": {
+    "source": "https://commons.wikimedia.org/wiki/File:Kataragama_entrance.jpg",
+    "author": "Krankman",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/04/Kataragama_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true
+  },
+  "mihintale": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mihintale_2017-10-16_-_14.jpg",
+    "author": "Z_thomas",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Mihintale_2017-10-16_-_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true
+  },
+  "nalanda": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nalanda_Gedige_-_Le_temple.JPG",
+    "author": "BluesyPete",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nalanda_Gedige_-_Le_temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "cropped": true
   },
   "negombo": {
     "source": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_%28Unsplash%29.jpg",

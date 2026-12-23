@@ -1,8 +1,11 @@
 import geometry from "./geography.json";
+import regions from "./regions.json";
 import climate from "./climate.json";
 import { translate } from "./locale";
 // Longitude and latitude at the attraction, sticker, builder interest, region,
 // climate station, leader side and row, recommended inclusive month window.
+const climateSource =
+  "https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/Region-2-WMO-Normals-9120/SriLanka/CSV/";
 type Site = [
   string,
   number,
@@ -17,47 +20,26 @@ type Site = [
   number,
 ];
 export const sites: Site[] = [
-  ["Galle", 80.217, 6.027, "light", 3, 0, 340, 0, 462, 12, 4],
-  ["Mirissa", 80.46, 5.948, "whale", 0, 0, 340, 0, 539, 11, 4],
-  ["Sigiriya", 80.76, 7.957, "rock", 3, 2, 338, 1, 239, 1, 9],
-  ["Nuwara Eliya", 80.77, 6.97, "tea", 6, 3, 343, 1, 341, 1, 4],
-  ["Arugam Bay", 81.837, 6.84, "surf", 6, 1, 339, 1, 420, 5, 9],
-  ["Nilaveli", 81.19, 8.68, "boat", 0, 1, 345, 1, 68, 5, 9],
-  ["Minneriya", 80.89, 8.04, "elephant", 1, 2, 338, 1, 155, 7, 9],
-  ["Dambulla", 80.65, 7.857, "lotus", 3, 2, 338, 0, 165, 1, 9],
-  ["Jaffna", 80.01, 9.662, "tuk", 3, 4, 341, 0, 62, 2, 9],
-  ["Kandy", 80.64, 7.29, "lotus", 3, 3, 342, 0, 268, 1, 3],
-  ["Yala", 81.45, 6.38, "peacock", 1, 0, 43497, 1, 510, 2, 7],
-  ["Colombo", 79.85, 6.93, "tuk", 3, 0, 227, 0, 368, 12, 3],
-];
-const districts = [
-  [
-    "Galle",
-    "Hambantota",
-    "Matara",
-    "Colombo",
-    "Gampaha",
-    "Kalutara",
-    "Puttalam",
-    "Monaragala",
-  ],
-  ["Ampara", "Batticaloa", "Trincomalee"],
-  ["Polonnaruwa", "Anuradhapura", "Kurunegala", "Matale"],
-  ["Badulla", "Ratnapura", "Kandy", "Kegalle", "Nuwara Eliya"],
-  ["Jaffna", "Kilinochchi", "Mannar", "Mullaitivu", "Vavuniya"],
+  ["Galle", 80.217, 6.027, "light", 3, 0, 43495, 0, 414, 12, 4],
+  ["Mirissa", 80.46, 5.948, "whale", 0, 0, 43495, 0, 509, 11, 4],
+  ["Sigiriya", 80.76, 7.957, "rock", 3, 2, 43421, 1, 224, 1, 9],
+  ["Nuwara Eliya", 80.77, 6.97, "tea", 6, 3, 43473, 1, 319, 1, 4],
+  ["Arugam Bay", 81.837, 6.84, "surf", 6, 1, 43999, 1, 414, 5, 9],
+  ["Nilaveli", 81.19, 8.68, "boat", 0, 1, 43418, 1, 34, 5, 9],
+  ["Minneriya", 80.89, 8.04, "elephant", 1, 2, 43421, 1, 129, 7, 9],
+  ["Dambulla", 80.65, 7.857, "lotus", 3, 2, 43421, 0, 129, 1, 9],
+  ["Jaffna", 80.01, 9.662, "palm", 3, 4, 43404, 0, 34, 2, 9],
+  ["Kandy", 80.64, 7.29, "train", 3, 3, 43444, 0, 224, 1, 3],
+  ["Yala", 81.45, 6.38, "peacock", 1, 0, 43497, 1, 509, 2, 7],
+  ["Colombo", 79.85, 6.93, "tuk", 3, 0, 43466, 0, 319, 12, 3],
 ];
 const { west, north, scale, ratio } = geometry.projection;
+// Moves the island left, clear of the longer labels on the right.
+const shift = -17;
 const coord = ([, lon, lat]: Site) => [
-  (lon - west) * scale * ratio,
+  (lon - west) * scale * ratio + shift,
   (north - lat) * scale,
 ];
-const paths = districts.map(
-  (names, i) =>
-    `<path data-area="${i}" fill-rule="evenodd" d="${geometry.districts
-      .filter((d) => names.includes(d.name))
-      .map((d) => d.path)
-      .join("")}"/>`,
-);
 const station = (id: number) => climate.find((c) => c.id === id)!;
 export function inSeason(site: Site, month: number) {
   const [, , , , , , , , , a, b] = site;
@@ -102,10 +84,8 @@ export function atlas(
     .join("");
   const primary = words("activities")[selected],
     extra = words("extras")[selected];
-  const sources =
-    id === 43497
-      ? '<a target="_blank" rel="noopener" href="https://openjicareport.jica.go.jp/pdf/11720414_02.pdf#page=9">JICA ↗</a> · <a target="_blank" rel="noopener" href="https://www.dwd.de/DWD/klima/beratung/ak/ak_434970_di.pdf">DWD ↗</a>'
-      : `<a target="_blank" rel="noopener" href="https://worldweather.wmo.int/en/city.html?cityId=${id}">WMO · ${station(id).name} ↗</a>`;
+  // The folder also holds the other Sri Lankan stations of the same official set.
+  const sources = `<a target="_blank" rel="noopener" href="${climateSource}${station(id).file}">WMO / NOAA · ${station(id).name} ↗</a>`;
   const recommended = `<div class="excursions"><b>${terms[5]}</b><ul><li>${best ? primary : extra}</li><li>${best ? extra : other[0] + " · " + months[start - 1] + " – " + months[end - 1] + " · " + primary}</li></ul></div>`;
   const context = `<div class="wind"><b>${words("monsoon")[season]}</b> · ${words("marine")[season]}</div>`;
   const panel = `<div class="inspector" aria-live="polite">
@@ -115,13 +95,23 @@ export function atlas(
  ${best ? words("timing")[selected] + " " : ""}${view === 1 ? other[1] : terms[wet]}</div>
  ${view === 2 ? `<p>${best ? primary : extra}</p>` : recommended}
  <button class="btn coral" data-act="add">${terms[8]} →</button></div>`;
-  const lines = sites
-    .map((s, i) => {
-      const [x, y] = coord(s);
-      const side = s[7] ? 474 : 126;
-      return `<g class="leader ${i === selected ? "chosen" : ""}"><path d="M${x} ${y} L${side} ${s[8]}"/><circle tabindex="-1" data-point="${i}" cx="${x}" cy="${y}" r="${i === selected ? 8 : 5}"/></g>`;
+  // Each line leaves its sticker level, then bends towards the place.
+  const order = [...sites.keys()].filter((i) => i !== selected).concat(selected);
+  const lines = order
+    .map((i) => {
+      const s = sites[i],
+        [x, y] = coord(s),
+        from = s[7] ? 516 : 84,
+        bend = (x - from) * 0.55;
+      const marker =
+        i === selected
+          ? `<path class="marker" data-point="${i}" d="M${x} ${y}c-4-9-13-14-13-24a13 13 0 0 1 26 0c0 10-9 15-13 24Z"/><circle class="eye" cx="${x}" cy="${y - 24}" r="4.5"/>`
+          : `<circle tabindex="-1" data-point="${i}" cx="${x}" cy="${y}" r="5.5"/>`;
+      return `<g class="leader ${i === selected ? "chosen" : ""}"><path class="line" d="M${from} ${s[8]}C${from + bend} ${s[8]} ${x - bend * 0.35} ${y} ${x} ${y}"/>${marker}</g>`;
     })
     .join("");
+  const zone = (i: number) =>
+    `<path class="zone z${i} ${i === region ? "current" : ""}" data-area="${i}" fill-rule="evenodd" d="${regions.areas[i]}"/>`;
   const pins = sites
     .map(
       (s, i) =>
@@ -131,14 +121,15 @@ export function atlas(
   return `${view !== 1 ? context : ""}<div class="atlas">${panel}
  <div class="chart"><div class="sheet">
  <svg viewBox="0 0 600 580" aria-hidden="true">
- <defs><pattern id="wavelets" width="49" height="34" patternUnits="userSpaceOnUse"><path d="M6 7q6 5 12 0t12 0" fill="none" stroke="currentColor" opacity=".16"/></pattern></defs>
+ <defs><pattern id="wavelets" width="96" height="70" patternUnits="userSpaceOnUse"><path d="M10 14q6 5 12 0t12 0M58 49q6 5 12 0t12 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".15"/></pattern></defs>
  <rect width="600" height="580" fill="url(#wavelets)"/>
- <g class="land">${paths.map((p, i) => p.replace("<path", `<path class="zone z${i} ${i === region ? "current" : ""}"`)).join("")}</g>
- <image width="600" height="580" href="${geometry.terrain}" pointer-events="none"/>
+ <g transform="translate(${shift})"><path class="shallows" d="${regions.coast}"/><path class="shore" d="${regions.coast}"/>
+ <g class="land">${regions.areas.map((_, i) => (i === region ? "" : zone(i))).join("")}${zone(region)}</g>
+ <image class="relief" width="600" height="580" href="${geometry.terrain}" pointer-events="none"/></g>
  ${lines}
- <path d="M390 60l9-30 9 30-9-7Z" fill="currentColor"/><text x="399" y="23" text-anchor="middle" fill="currentColor" font-weight="bold">N</text>
+ <g class="compass" transform="translate(425 40)"><circle r="17"/><path d="M0-13L4 0H-4Z" class="north"/><path d="M0 13L4 0H-4Z"/><text y="-22" text-anchor="middle">N</text></g>
  </svg><div id="pins">${pins}</div></div>
- <div class="key">✦ ${terms[3]} · ▴ ${other[2]} &gt; 450 m</div>
+ <div class="key">✦ ${terms[3]} · <i class="height"></i> ${other[2]} &gt; 450 m</div>
  <div class="zoneKeys" aria-label="${other[3]}">${areas.map((a, i) => `<button data-act="region ${i}" aria-pressed="${region === i}"><i class="z${i}"></i>${a}</button>`).join("")}</div></div></div>
  <div class="credits">${view !== 1 ? `${translate(lang, "normals")} ${sources} · ` : ""}<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen</a></div>`;
 }

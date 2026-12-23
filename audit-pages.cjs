@@ -24,7 +24,7 @@ assert(!titles.has(title),title)
 titles.add(title)
 assert((html.match(/<h1[ >]/g)||[]).length===1,name)
 assert(!/postcard|login-2|register-2|>undefined<|\[object Object\]/i.test(html),name)
-if(url!==base)assert(!html.includes('public/flagship.png'),name)
+if(url!==base)assert(!html.includes('class="flagship"'),name)
 for(const [,raw] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
 const u=new URL(raw,url).href.split('#')[0]
 if(!u.startsWith(base))continue

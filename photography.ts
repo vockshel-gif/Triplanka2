@@ -28,6 +28,11 @@ const places = [
   "bentota",
   "polonnaruwa",
   "hotel9",
+  "anuradhapura",
+  "mihintale",
+  "avukana",
+  "nalanda",
+  "kataragama",
 ];
 const property = [
   "hotel0",
@@ -87,8 +92,10 @@ export function photography(
       .map(([key, x]) => {
         const name = property.includes(key)
           ? hotels[property.indexOf(key)].split(" ★")[0]
-          : towns[places.indexOf(key)];
-        return `<p><a href="${x.source}">${name}</a> · ${"author" in x ? x.author + ' · <a href="' + x.license + '">' + x.license.replace("https://creativecommons.org/licenses/", "CC ").replace("https://artlibre.org/licence/lal/en/", "Free Art License") + "</a>" : new URL(x.source).hostname} · WebP</p>`;
+          : "title" in x
+            ? x.title
+            : towns[places.indexOf(key)];
+        return `<p><a href="${x.source}">${name}</a> · ${"author" in x ? x.author + ' · <a href="' + x.license + '">' + x.license.replace("https://creativecommons.org/licenses/", "CC ").replace("https://artlibre.org/licence/lal/en/", "Free Art License") + "</a>" : new URL(x.source).hostname} · ${"cropped" in x ? "cropped, " : ""}WebP</p>`;
       })
       .join("") +
     "</div>";

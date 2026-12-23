@@ -128,7 +128,7 @@ const esc = (s) =>
     );
     fs.writeFileSync(
       "404.html",
-      `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page missing | Trip Sri Lanka</title><body style="text-align:center;background:#f7f3e8;color:#2b2623;padding:10vh 1em;font:20px Georgia"><img width="160" src="${base}public/brand.png" alt="Trip Sri Lanka"><h1>404 · Off the map</h1><p>We couldn't find that page.</p><a href="${base}">Home</a> · <a href="${base}tours/">Tours</a> · <a href="${base}contact/">Contact</a></body></html>`,
+      `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page missing | Trip Sri Lanka</title><body style="text-align:center;background:#f7f3e8;color:#2b2623;padding:10vh 1em;font:20px Nunito,sans-serif"><img width="160" src="${base}public/logo.jpg" alt="Trip Sri Lanka"><h1>404 · Off the map</h1><p>We couldn't find that page.</p><a href="${base}">Home</a> · <a href="${base}tours/">Tours</a> · <a href="${base}contact/">Contact</a></body></html>`,
     );
     console.log(keys.length, "routes", Object.keys(aliases).length, "aliases");
   } finally {
