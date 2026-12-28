@@ -42,6 +42,11 @@ const { pathToFileURL } = require("node:url");
       );
       await p.screenshot({ path: width + "reviews.jpg" });
       assert.equal(await p.locator("#stories a").count(), 0);
+      // Changes the client asked for on 28 December 2026.
+      assert.equal(await p.locator("header nav > :first-child").textContent(), "Home");
+      assert.equal(await p.locator("#dots button").count(), 9);
+      assert.match(await p.innerText(".licence"), /SLTDA\/SQA\/TA\/01629/);
+      assert.equal(await p.locator(".trust").count(), 0);
       assert.equal(await p.locator("#stories .badge,#stories .note").count(),0)
       assert.equal(await p.locator("footer .social[aria-label] i.fa-brands").count(),4)
       assert.doesNotMatch(await p.innerText("footer"),/Serene Vacations|↗/i)
@@ -64,6 +69,16 @@ const { pathToFileURL } = require("node:url");
         await p.locator(id + ' [data-open="0"]').click();
         await p.keyboard.press("Escape");
       }
+      assert.match(await p.innerText("#welcome"), /Ayubowan![\s\S]*Pearl of the Indian Ocean/);
+      // Choosing a fair turns to its photo, and turning a page updates the list.
+      await p.selectOption("#fairIndex", "3");
+      assert.match(await p.innerText("#tradeBook figcaption"), /SITF Korea 2026/);
+      await p.click('#tradeBook [data-turn="1"]');
+      assert.equal(await p.inputValue("#fairIndex"), "11");
+      await p.selectOption("#fairIndex", "4");
+      assert.ok(await p.locator("#tradeBook").isHidden());
+      await p.selectOption("#fairIndex", "2");
+      assert.match(await p.innerText("#tradeBook figcaption"), /BTL/);
       await click("start 2");
       assert.equal(await p.locator("[data-kind]").count(), 4);
       await p.click('[data-dream="1"]');
@@ -162,7 +177,7 @@ const { pathToFileURL } = require("node:url");
       if (width === 390) {
         await click("menu");
         assert.match(
-          await p.getAttribute("dialog a.menuRow", "href"),
+          await p.getAttribute("dialog a.menuRow[target]", "href"),
           /^https:\/\/sites\.google\.com\/view\/tripsrilanka/,
         );
       } else await click("enquire");

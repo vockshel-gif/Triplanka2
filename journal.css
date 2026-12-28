@@ -531,3 +531,30 @@ footer .copyright {
 .menuScene img + img {
   width: 128px;
 }
+
+/* The client's introduction, offer points and company story */
+#welcome {
+  padding-bottom: 20px;
+}
+#welcome p {
+  max-width: 68ch;
+  margin: 0 auto 18px;
+  font-size: 19px;
+}
+.points {
+  display: grid;
+  gap: 10px;
+  max-width: 65ch;
+  margin: 0 0 28px;
+  padding-left: 22px;
+}
+.points li::marker {
+  color: var(--teal);
+}
+.journal h2 {
+  margin: 34px 0 14px;
+}
+.journal .tile h2 {
+  font-size: 26px;
+  margin: 0;
+}

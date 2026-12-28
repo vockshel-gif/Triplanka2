@@ -543,3 +543,66 @@ section#enquire {
     }
   }
 }
+
+/* The travel icons are drawn for a cream card, so the card stays cream at night. */
+[data-theme="dark"] :is(.starter, .asks.who) button:not(:hover, [aria-pressed="true"]) {
+  background: #faf0dd;
+  color: #2b2623;
+}
+/* Tourism licence and years of experience, under the first question */
+.licence {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.licence img {
+  width: 78px;
+  height: auto;
+}
+@media (max-width: 850px) {
+  .licence {
+    justify-content: center;
+    text-align: left;
+  }
+}
+/* Slow island film behind the first screen, faded into the paper */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.film {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+.film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+}
+[data-theme="light"] .film video {
+  filter: brightness(1.2) saturate(1.2);
+}
+@media (max-width: 850px) {
+  .starter > div {
+    margin: auto;
+  }
+}
+@media (max-width: 560px) {
+  .licence {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .licence img {
+    width: 66px;
+  }
+}

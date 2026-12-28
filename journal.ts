@@ -166,7 +166,8 @@ export function book(lang: string) {
       "contact",
     ],
   ];
-  const navigation = menus
+  const homeLink = `<a class="navHome" href="${href("")}"${pageKey ? "" : ' aria-current="page"'}>${t("home")}</a>`;
+  const navigation = homeLink + menus
     .map(
       (m, i) =>
         `<details class="dropdown"><summary>${nav[i]}</summary><div>${group(m)}</div></details>`,
@@ -202,6 +203,12 @@ export function book(lang: string) {
     ids = values,
   ) =>
     `<label>${label} <select data-filter="${attr}"><option value="">${f[33]}</option>${values.map((x, i) => `<option value="${ids[i]}">${x}</option>`).join("")}</select></label>`;
+  // The client's own words for the About and Contact pages.
+  const story = (i: number) =>
+    `<h2>${ls("aboutHeads")[i]}</h2><p>${ls("aboutText")[i]}</p>`;
+  const family = `<h2>${ls("aboutHeads")[6]}</h2>${ls("family")
+    .map((p) => `<p>${p}</p>`)
+    .join("")}`;
   const chapter = (i: number) => ls("guideCopy")[i];
   const topic = (i: number) => notes[i] || notes[6];
   const faqs = [
@@ -429,18 +436,24 @@ export function book(lang: string) {
         return search + faqs + chips(["contact", "tours"]);
       case "about":
         return (
-          "<p>" +
-          t("history") +
-          "</p>" +
+          story(0) +
+          grid([1, 2, 3, 4, 5].map((i) => tile(story(i))).join("")) +
+          family +
           chips(["our-team", "operator", "contact"])
         );
       case "operator":
       case "contact":
         return (
-          '<h3>Serene Vacations Lanka (Pvt) Ltd.</h3><p>Marine City Business Complex, No. 46, 1/8, First Floor, Station Road, Dehiwala, Sri Lanka</p><div class="tags"><a href="tel:+94773507005">+94 77 350 7005</a><a href="https://wa.me/94773507005">WhatsApp</a><a href="mailto:serenev@sltnet.lk?subject=Trip%20Sri%20Lanka%20Feedback">' +
+          '<h3>Serene Vacations Lanka (Pvt) Ltd.</h3><p>Marine City Business Complex, No. 46, 1/8, First Floor, Station Road, Dehiwala, Sri Lanka</p><div class="tags"><a href="tel:+94773507005">+94 77 350 7005</a><a href="https://wa.me/94773507005">WhatsApp</a>' +
+          (pageKey === "contact"
+            ? '<a href="tel:+94777751788">+94 77 775 1788</a><a href="https://wa.me/94777751788">WhatsApp</a><a href="mailto:susan@eol.lk">susan@eol.lk</a>'
+            : "") +
+          '<a href="mailto:serenev@sltnet.lk?subject=Trip%20Sri%20Lanka%20Feedback">' +
           f[34] +
           " · serenev@sltnet.lk</a></div>" +
+          (pageKey === "contact" ? "<p>" + t("embark") + "</p>" : "") +
           button(6) +
+          (pageKey === "contact" ? family : "") +
           chips(["reviews", "photo-consent", "privacy-policy"])
         );
       case "feedback":
@@ -457,7 +470,7 @@ export function book(lang: string) {
       case "gallery":
         return chips(["reviews", "tours", "photo-consent"]);
       case "travel-fairs":
-        return "<p>Serene Vacations Lanka · Singapore 2026</p>";
+        return "<p>Serene Vacations Lanka · BTL · ITB Berlin · SITF Korea · ITB Asia · 2026</p>";
       case guideKey:
         return "";
       case "private-chauffeur":
@@ -606,7 +619,7 @@ export function book(lang: string) {
     button,
     title,
     html: () =>
-      `<div class="wrap journal"><div class="crumb">${a("")} / ${title}</div><h1>${title}</h1>${content()}</div>`,
+      `<div class="wrap journal"><div class="crumb">${a("")} / ${title}</div><h1>${title}</h1>${pageKey === "offers" ? `<ul class="points">${ls("offerPoints").map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${content()}</div>`,
   };
 }
 document.addEventListener("input", (ev) => {

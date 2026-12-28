@@ -83,8 +83,19 @@ export function explore(
 }
 const positions = [0, 0];
 const saved = new Set<string>();
-const travelers = [21, 28, 80, 87, 88, 78, 94, 95, 75, 27];
-const fairs = [0, 1, 2, 3, 4, 5, 6];
+const travelers = [101, 102, 103, 104, 105, 106, 21, 28, 80, 87, 88, 78, 94, 95, 75, 27];
+// The numbers in the photo file names, with the client's newest photos first.
+const fairs = [7, 8, 9, 0, 1, 2, 3, 4, 5, 6];
+// Photos fill their frame. Upright ones say which part to keep, so nobody loses their head.
+const focus: Record<string, number> = {
+  fair0: 100,
+  fair2: 100,
+  fair3: 78,
+  fair5: 76,
+  fair6: 68,
+  trip102: 28,
+  trip104: 42,
+};
 export function album(
   lang: string,
   kind: 0 | 1,
@@ -99,12 +110,14 @@ export function album(
     actions = list("photos");
   const ids = kind ? fairs : travelers,
     caps = list(kind ? "fairCaptions" : "travelCaptions");
+  const name = (i: number) => (kind ? "fair" : "trip") + ids[i];
   const src = (i: number) =>
-    media(
-      kind ? (i === 1 ? "fair1.webp" : `fair${i}.jpg`) : `trip${ids[i]}.webp`,
-    );
+    media(name(i) + (kind && ids[i] < 7 && ids[i] !== 1 ? ".jpg" : ".webp"));
+  const keep = (i: number) => `style="object-position:50% ${focus[name(i)] ?? 50}%"`;
   const caption = (i: number) =>
-    kind ? (i === 1 ? "" : "ITB Asia · Singapore 2026 — ") + caps[i] : caps[i];
+    kind && ids[i] < 7 && ids[i] !== 1
+      ? "ITB Asia · Singapore 2026 — " + caps[i]
+      : caps[i];
   const total = ids.length;
   root.innerHTML = `<div class="bookstage" tabindex="0" role="group" aria-label="${kind ? translate(lang, "fairs") : labels[1]}"></div>
  <div class="bookTools"><button data-turn="-1" aria-label="${actions[0]}">←</button><output></output><button data-turn="1" aria-label="${actions[1]}">→</button></div><div class="thumbs"></div>
@@ -114,23 +127,24 @@ export function album(
   thumbs.innerHTML = ids
     .map(
       (_, i) =>
-        `<button data-index="${i}" aria-label="${caption(i)}"><img loading="lazy" alt="" src="${src(i)}"></button>`,
+        `<button data-index="${i}" data-photo="${ids[i]}" aria-label="${caption(i)}"><img loading="lazy" ${keep(i)} alt="" src="${src(i)}"></button>`,
     )
     .join("");
   function page(i: number) {
     const key = src(i);
-    return `<figure class="memory"><button data-open="${i}" aria-label="${labels[6]} · ${caption(i)}"><img class="snap" loading="lazy" src="${key}" alt="${caption(i)}"></button><figcaption>${caption(i)}</figcaption><button class="heart" aria-label="${labels[2]}" aria-pressed="${saved.has(key)}" data-heart="${i}">♥</button></figure>`;
+    return `<figure class="memory"><button data-open="${i}" aria-label="${labels[6]} · ${caption(i)}"><img class="snap" ${keep(i)} loading="lazy" src="${key}" alt="${caption(i)}"></button><figcaption>${caption(i)}</figcaption><button class="heart" aria-label="${labels[2]}" aria-pressed="${saved.has(key)}" data-heart="${i}">♥</button></figure>`;
   }
   function draw() {
     const i = positions[kind];
     stage.innerHTML =
       page(i) +
       (kind ? "" : page((i + 1) % total)) +
-      `<span class="decoration">${art(kind ? "bird" : i % 2 ? "flower" : "tuk")}</span>`;
+      `<span class="decoration">${art(kind ? "bird" : i % 2 ? "flower" : "train")}</span>`;
     root.querySelector("output")!.textContent = `${i + 1} / ${total}`;
     Array.from(thumbs.children).forEach((b, n) =>
       b.setAttribute("aria-pressed", String(n === i)),
     );
+    root.dispatchEvent(new CustomEvent("page", { detail: ids[i] }));
     const el = thumbs.children[i] as HTMLElement;
     thumbs.scrollLeft =
       el.offsetLeft - (thumbs.clientWidth - el.clientWidth) / 2;

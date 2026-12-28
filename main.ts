@@ -58,12 +58,13 @@ const fairs = [
   "CITM China",
   "Malaysia",
   "BTL Portugal",
-  "SIFT Korea",
+  "SITF Korea",
   "Japan",
   "NYT Travel Show (USA)",
   "Montreal (Canada)",
   "Riyadh (Saudi Arabia)",
   "She Trades (Germany)",
+  "ITB Berlin (Germany)",
   "Belgium",
   "ITB Asia (Singapore)",
 ];
@@ -85,7 +86,6 @@ const choices = (arr: string[], index: number, key: string) =>
     .join("");
 const dialog = document.querySelector("dialog")!;
 const stamps = [
-  "tuk",
   "train",
   "elephant",
   "rock",
@@ -135,13 +135,26 @@ const sticker = (s: string) =>
   );
 const sizes = Object.keys(rates).map(Number),
   prices = sizes.map((n) => rates[n].toLocaleString("en-US"));
+// The photo stack on the homepage: file, its name in the "places" text, and four stickers.
+const slides: [string, number, string[]][] = [
+  ["0.jpg", 0, ["bird", "palm", "elephant", "lotus"]],
+  ["1.jpg", 1, ["lotus", "peacock", "train", "tea"]],
+  ["2.jpg", 2, ["rock", "light", "whale", "boat"]],
+  ["10.jpg", 4, ["lotus", "palm", "train", "tea"]],
+  ["bentota.webp", 5, ["bird", "palm", "whale", "boat"]],
+  ["trip28.webp", 6, ["bird", "palm", "elephant", "peacock"]],
+  ["adams-peak.webp", 7, ["bird", "lotus", "train", "tea"]],
+  ["3.jpg", 8, ["boat", "light", "whale", "palm"]],
+  ["anuradhapura.webp", 9, ["lotus", "palm", "elephant", "peacock"]],
+];
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let slide = 0,
   vibe = 0,
   month = -1,
   period = new Date().getMonth(),
   pin = suggested(period),
   view = 0;
-let picks = ["tuk", "elephant"];
+let picks = ["train", "elephant"];
 
 let months: string[] = [],
   vibes: string[] = [],
@@ -222,20 +235,19 @@ function render() {
 <label class="language">${lang.toUpperCase()}<select id="language" aria-label="${t("language")}">${languages.map((l, i) => `<option value="${l}" ${l === lang ? "selected" : ""}>${labels[i]} (${l.toUpperCase()})</option>`).join("")}</select></label>
 <button id="theme" aria-label="${t("dark")}" data-act="theme"></button>
 <button aria-label="${t("menu")}" aria-haspopup="dialog" class="mobile" data-act="menu">${icon("bars")}</button></div></div></header>
-<section class="wrap hero"><div class="intro"><div class="eyebrow">${t("tag")}</div>
+<section class="wrap hero"><div class="film" aria-hidden="true"><video src="${media("island.mp4")}" poster="${media("island.jpg")}" muted loop playsinline tabindex="-1" ${calm ? 'preload="none"' : "autoplay"}></video></div><div class="intro"><div class="eyebrow">${t("tag")}</div>
 <h1>Sri Lanka,<br><em>${t("headline")}<svg viewBox="0 0 400 32"><path fill="#E9B949" d="M1 24Q147 -15 399 13 Q342 12 311 15 Q369 14 395 22 Q182 7 6 31Z"/></svg></em>${sticker("sun")}</h1>
 <p>${t("intro")}</p>
 <div class="starter"><b>${steps[0]}</b><div>${types.map((name, i) => button(art(parties[i]) + name, "start " + i)).join("")}</div></div><a href="${href("tours")}">${t("explore")}</a>
-<div class="trust">${list("trust")
-    .map((a, i) => `<span>${a}</span>`)
-    .join("")}</div></div>
+<div class="licence"><img src="${media("years.png")}" alt="${t("years")}" width="327" height="346"><span>SLTDA Reg. No – SLTDA/SQA/TA/01629</span></div></div>
 <div class="album"><img class="flagship" src="${media("logo.jpg")}" alt="Trip Sri Lanka">
 <svg class="trail" viewBox="0 0 600 500"><path d="M5 155C180 95 30 0 35 90S360 0 542 108S480 320 591 378" stroke="#2B2623" stroke-width="2" stroke-dasharray="7 7" fill="none"/></svg>
 <div class="back"></div><button class="photo" data-act="next" aria-label="${list("photos")[1]}"></button>
-${["bird", "palm", "elephant", "tuk"].map(sticker).join("")}
+${["bird", "palm", "elephant", "corner"].map((s, i) => sticker(slides[0][2][i]).replace(/class="[^"]*"/, `class="sticker ${s}"`)).join("")}
 <div class="controls">${button(icon("arrow-left"), "prev").replace("<button", `<button aria-label="${list("photos")[0]}"`)}<div id="dots"></div>${button(icon("arrow-right"), "next").replace("<button", `<button aria-label="${list("photos")[1]}"`)}</div></div>
 </section>
 <div class="wave"></div>
+<section id="welcome" class="wrap center"><small>${list("welcome")[0]}</small><h2>${list("welcome")[1]} <em>${list("welcome")[2]}</em></h2><p>${list("welcome")[3]}</p><p>${list("welcome")[4]}</p></section>
 <section id="enquire" class="wrap"></section>
 <section id="destinations" class="wrap center"><h2>${list("vibeTitle")[0]} <em>${list("vibeTitle")[1]}</em></h2><div id="vibes"></div><div id="idea"></div></section>
 <section id="tours" class="wrap split"><div><small>${t("private")}</small><h2>Best of Sri Lanka</h2>
@@ -255,7 +267,7 @@ ${["bird", "palm", "elephant", "tuk"].map(sticker).join("")}
 <div id="contact">${brand}<b>Trip Sri Lanka</b><address>Marine City Business Complex,<br>No. 46, 1/8, First Floor, Station Road,<br>Dehiwala, Sri Lanka</address><a href="tel:+94773507005">${phone}</a><a href="mailto:${mail}">${mail}</a>${whats}</div>
 ${journal.footer}
 
-<div><h3>${links[7]}</h3><div class="socials">${social("https://facebook.com/serenevacations", "Facebook")}${social("https://www.linkedin.com/company/svacationslanka/", "LinkedIn")}${social("https://www.google.com/search?q=Trip+Sri+Lanka+Dehiwala", "Google")}${social("https://www.instagram.com/tripsrilanka/?hl=en", "Instagram")}</div><h4>${links[8]}</h4><a class="mailRequest" href="mailto:${mail}?subject=${encodeURIComponent(links[12])}&body=${encodeURIComponent(links[8] + " — Trip Sri Lanka")}">${links[12]}</a></div></div>
+<div><h3>${links[7]}</h3><div class="socials">${social("https://www.facebook.com/Tripsrilanka.co", "Facebook")}${social("https://www.linkedin.com/company/svacationslanka/", "LinkedIn")}${social("https://www.google.com/search?q=Trip+Sri+Lanka+Dehiwala", "Google")}${social("https://www.instagram.com/trip.srilanka", "Instagram")}</div></div></div>
 <div class="copyright wrap"><a href="${href("photography")}">${t("credits")}</a> © ${new Date().getFullYear()} Trip Sri Lanka</div></footer>
 <button class="help" aria-label="${t("concierge")}" data-act="help">${icon("comments")}</button>`;
   if (pageKey) {
@@ -286,6 +298,10 @@ ${journal.footer}
   }
   if (root) {
     photos();
+    // Browsers only autoplay a film that is muted in code as well.
+    const film = $(".film video") as HTMLVideoElement;
+    film.muted = true;
+    if (!calm) film.play().catch(() => {});
     form = enquiry($("#enquire"), lang, months, stopNames);
   }
   build();
@@ -296,18 +312,33 @@ ${journal.footer}
     album(lang, 1, art, openPanel);
     $("#fairs p").insertAdjacentHTML(
       "afterend",
-      `<label>${t("fairs")}<select id="fairIndex">${options(fairs, 10)}</select></label><p id="fairNote" aria-live="polite"></p>`,
+      `<label>${t("fairs")}<select id="fairIndex">${options(fairs, 2)}</select></label><p id="fairNote" aria-live="polite"></p>`,
     );
+    // Fair photos (by file number) for each place in the list above.
+    const withPhotos: Record<number, number[]> = { 2: [7], 9: [8], 3: [9], 11: [0, 1, 2, 3, 4, 5, 6] };
+    const notes: Record<number, string> = { 2: "BTL 2026", 9: "ITB Berlin 2026", 3: "SITF Korea 2026", 11: "Singapore 2026" };
     const select = $("#fairIndex") as HTMLSelectElement;
+    const book = $("#tradeBook");
     const note = () => {
-      $("#fairNote").textContent =
-        select.value === "10"
-          ? "Serene Vacations Lanka · Singapore 2026"
-          : select.selectedOptions[0].text + " · " + list("logistics")[7];
-      $("#tradeBook").hidden = select.value !== "10";
+      const i = +select.value;
+      $("#fairNote").textContent = notes[i]
+        ? "Serene Vacations Lanka · " + notes[i]
+        : select.selectedOptions[0].text + " · " + list("logistics")[7];
+      book.hidden = !withPhotos[i];
     };
-    select.onchange = note;
-    note();
+    // Turning a page updates the list, and choosing a fair turns to its first photo.
+    book.addEventListener("page", (e) => {
+      const photo = (e as CustomEvent<number>).detail;
+      select.value = Object.keys(withPhotos).find((k) => withPhotos[+k].includes(photo))!;
+      note();
+    });
+    select.onchange = () => {
+      const first = withPhotos[+select.value]?.[0];
+      if (first === undefined) return note();
+      book.querySelector<HTMLButtonElement>(`[data-photo="${first}"]`)?.click();
+    };
+    // The open page is remembered when the language changes, so start from it.
+    book.querySelector<HTMLButtonElement>('.thumbs [aria-pressed="true"]')?.click();
   }
   observe();
   if (!$("#vibes")) return;
@@ -326,29 +357,24 @@ function photoUrl(n: number) {
   return media(n + ".jpg");
 }
 function photos() {
-  const sets = [
-    ["bird", "palm", "elephant", "tuk"],
-    ["lotus", "peacock", "train", "tea"],
-    ["rock", "light", "whale", "tuk"],
-  ];
+  const [file, place, set] = slides[slide];
   document
     .querySelectorAll<HTMLButtonElement>(".album>.sticker")
     .forEach((el, i) => {
-      const name = sets[slide][i];
+      const name = set[i];
       el.innerHTML = art(name);
       el.dataset.act = "art " + name;
       el.setAttribute("aria-label", label(name));
       el.dataset.motif = name;
     });
   $(".photo").innerHTML =
-    `<img src="${photoUrl(slide)}" alt="${places[slide]}"><span>${icon("location-dot")} ${places[slide]}</span>`;
-  $(".back").style.backgroundImage = `url('${photoUrl((slide + 1) % 3)}')`;
-  $("#dots").innerHTML = places
-    .slice(0, 3)
-    .map((p, i) =>
+    `<img src="${media(file)}" alt="${places[place]}"><span>${icon("location-dot")} ${places[place]}</span>`;
+  $(".back").style.backgroundImage = `url('${media(slides[(slide + 1) % slides.length][0])}')`;
+  $("#dots").innerHTML = slides
+    .map(([, p], i) =>
       button("", "slide " + i, i === slide ? "on" : "").replace(
         "<button",
-        `<button aria-label="${p}"`,
+        `<button aria-label="${places[p]}"`,
       ),
     )
     .join("");
@@ -515,7 +541,8 @@ document.addEventListener("click", async (e) => {
     case "next":
     case "prev":
     case "slide":
-      slide = act === "slide" ? n : (slide + (act === "next" ? 1 : 2)) % 3;
+      slide = act === "slide" ? n : (slide + (act === "next" ? 1 : slides.length - 1)) %
+            slides.length;
       photos();
       break;
     case "spot":
@@ -597,13 +624,12 @@ document.addEventListener("click", async (e) => {
       break;
     case "menu": {
       // One sticker per row, in the same order as the navigation.
-      const stickers = ["tuk", "rock", "train", "tea"];
+      const stickers = ["boat", "rock", "train", "tea"];
       openPanel(
         `<div class="menuPanel">${brand}<nav>` +
-          nav().replaceAll(
-            "<summary>",
-            () => "<summary>" + art(stickers.shift()!),
-          ) +
+          nav()
+            .replace(/class="navHome"([^>]*)>/, (_, rest) => `class="menuRow"${rest}>` + art("house"))
+            .replaceAll("<summary>", () => "<summary>" + art(stickers.shift()!)) +
           `<a class="menuRow" href="${hotelSite}" target="_blank" rel="noopener noreferrer">${art("hotel")}${t("hotels")}</a>` +
           `</nav><div class="menuActions">${startPlan()}${whats}</div><a class="menuPhone" href="tel:+94773507005">${icon("phone")} ${phone}</a><div class="menuScene">${art("palm")}${art("elephant")}</div></div>`,
         true,
@@ -670,7 +696,7 @@ function updateNav() {
     return bounds.top <= 145 && bounds.bottom > 145;
   });
   document
-    .querySelectorAll<HTMLAnchorElement>("header nav a")
+    .querySelectorAll<HTMLAnchorElement>("header nav a:not(.navHome)")
     .forEach((link) => {
       if (current && link.hash === "#" + current)
         link.setAttribute("aria-current", "location");

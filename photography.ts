@@ -95,7 +95,7 @@ export function photography(
           : "title" in x
             ? x.title
             : towns[places.indexOf(key)];
-        return `<p><a href="${x.source}">${name}</a> · ${"author" in x ? x.author + ' · <a href="' + x.license + '">' + x.license.replace("https://creativecommons.org/licenses/", "CC ").replace("https://artlibre.org/licence/lal/en/", "Free Art License") + "</a>" : new URL(x.source).hostname} · ${"cropped" in x ? "cropped, " : ""}WebP</p>`;
+        return `<p><a href="${x.source}">${name}</a> · ${"author" in x ? x.author + ' · <a href="' + x.license + '">' + x.license.replace("https://creativecommons.org/licenses/", "CC ").replace("https://artlibre.org/licence/lal/en/", "Free Art License").replace("https://pixabay.com/service/license-summary/", "Pixabay Content License") + "</a>" : new URL(x.source).hostname} · ${"cropped" in x ? "cropped, " : ""}${"video" in x ? "slowed down, MP4" : "WebP"}</p>`;
       })
       .join("") +
     "</div>";

@@ -31,7 +31,7 @@ export const sites: Site[] = [
   ["Jaffna", 80.01, 9.662, "palm", 3, 4, 43404, 0, 34, 2, 9],
   ["Kandy", 80.64, 7.29, "train", 3, 3, 43444, 0, 224, 1, 3],
   ["Yala", 81.45, 6.38, "peacock", 1, 0, 43497, 1, 509, 2, 7],
-  ["Colombo", 79.85, 6.93, "tuk", 3, 0, 43466, 0, 319, 12, 3],
+  ["Colombo", 79.85, 6.93, "lotus", 3, 0, 43466, 0, 319, 12, 3],
 ];
 const { west, north, scale, ratio } = geometry.projection;
 // Moves the island left, clear of the longer labels on the right.

@@ -330,7 +330,7 @@ em svg {
   bottom: 8%;
   --r: -7deg;
 }
-.tuk {
+.corner {
   width: 29%;
   right: -2%;
   bottom: 5%;
@@ -2105,7 +2105,7 @@ footer .brand img {
 }
 #tradeBook .bookstage {
   display: block;
-  max-width: 350px;
+  max-width: 480px;
   padding: 0;
   margin: 10px auto;
   background: none;
@@ -2113,12 +2113,12 @@ footer .brand img {
   border: 0;
 }
 #tradeBook .snap {
-  aspect-ratio: 1.5;
-  object-fit: contain;
-  background: var(--paper);
+  aspect-ratio: 1.4;
 }
 #tradeBook figcaption {
-  font-size: 21px;
+  padding-inline: 13%;
+  text-wrap: balance;
+  font-size: 19px;
   min-height: 62px;
 }
 #tradeBook .decoration {
@@ -2182,10 +2182,6 @@ footer .brand img {
 }
 .footerGrid address {
   font-style: normal;
-}
-.mailRequest {
-  text-decoration: underline;
-  color: var(--shade);
 }
 footer .copyright {
   display: flex;

@@ -1,3 +1,4 @@
+import intro from "./intro.txt?raw";
 import planning from "./planning.txt?raw";
 import editorial from "./editorial.txt?raw";
 import restored from "./restored.txt?raw";
@@ -18,8 +19,9 @@ headline|your way.|à votre façon.|по-вашему.|a modo tuo.|a tu manera.
 tag|Tailor-made island tours|Circuits sur mesure|Индивидуальные туры|Tour su misura|Viajes a medida
 intro|From misty tea trails to palm-fringed beaches, explore Sri Lanka on a private tour crafted by locals.|Des plantations de thé aux plages bordées de palmiers, découvrez le Sri Lanka en circuit privé avec notre équipe locale.|От туманных чайных плантаций до пляжей с пальмами — откройте Шри-Ланку в частном туре с местной командой.|Dalle piantagioni di tè alle spiagge di palme, scopri lo Sri Lanka con un tour privato ideato da chi vive qui.|Desde los senderos del té hasta las playas de palmeras, descubre Sri Lanka en un viaje privado diseñado por nuestro equipo local.
 explore|Explore tours|Voir les circuits|Все туры|Esplora i tour|Ver circuitos
-trust|Local team;Flexible trips;Personal support|Équipe locale;Flexibilité;Suivi personnalisé|Местная команда;Гибкие туры;Поддержка|Team locale;Flessibilità;Assistenza|Equipo local;Flexibilidad;Atención personal
-places|Sigiriya Rock Fortress;Nine Arches Bridge, Ella;Mirissa Beach;Galle Lighthouse|Rocher de Sigiriya;Pont aux neuf arches, Ella;Plage de Mirissa;Phare de Galle|Скала Сигирия;Девятиарочный мост, Элла;Пляж Мириссы;Маяк Галле|Rocca di Sigiriya;Ponte dei nove archi, Ella;Spiaggia di Mirissa;Faro di Galle|Fortaleza de Sigiriya;Puente de los Nueve Arcos;Playa de Mirissa;Faro de Galle
+home|Home|Accueil|Главная|Home|Inicio
+years|20 years of experience|20 ans d’expérience|20 лет опыта|20 anni di esperienza|20 años de experiencia
+places|Sigiriya Rock Fortress;Nine Arches Bridge, Ella;Mirissa Beach;Galle Lighthouse;Tea plantation, Nuwara Eliya;Bentota Beach;Safari in Yala;Adam’s Peak;Galle Fort;White stupa, Anuradhapura|Rocher de Sigiriya;Pont aux neuf arches, Ella;Plage de Mirissa;Phare de Galle;Plantation de thé, Nuwara Eliya;Plage de Bentota;Safari à Yala;Pic d’Adam;Fort de Galle;Stupa blanc, Anuradhapura|Скала Сигирия;Девятиарочный мост, Элла;Пляж Мириссы;Маяк Галле;Чайная плантация, Нувара-Элия;Пляж Бентоты;Сафари в Яле;Пик Адама;Форт Галле;Белая ступа, Анурадхапура|Rocca di Sigiriya;Ponte dei nove archi, Ella;Spiaggia di Mirissa;Faro di Galle;Piantagione di tè, Nuwara Eliya;Spiaggia di Bentota;Safari a Yala;Picco di Adamo;Forte di Galle;Stupa bianco, Anuradhapura|Fortaleza de Sigiriya;Puente de los Nueve Arcos;Playa de Mirissa;Faro de Galle;Plantación de té, Nuwara Eliya;Playa de Bentota;Safari en Yala;Pico de Adán;Fuerte de Galle;Estupa blanca, Anuradhapura
 photos|Previous photo;Next photo|Photo précédente;Photo suivante|Предыдущее фото;Следующее фото|Foto precedente;Foto successiva|Foto anterior;Foto siguiente
 vibes|Beaches;Safaris;Families;Culture;Honeymoon;Wellness;Adventure|Plages;Safaris;Famille;Culture;Lune de miel;Bien-être;Aventure|Пляжи;Сафари;Семья;Культура;Медовый месяц;Отдых;Приключения|Spiagge;Safari;Famiglia;Cultura;Luna di miele;Benessere;Avventura|Playas;Safaris;Familia;Cultura;Luna de miel;Bienestar;Aventura
 vibeTitle|What’s your;vibe?|Quelle est votre;envie ?|Что вам;по душе?|Cosa ti;ispira?|¿Qué te;apetece?
@@ -51,10 +53,11 @@ time|Daytime;Nighttime|Jour;Nuit|День;Ночь|Giorno;Notte|Día;Noche
 any|Any size|Taille libre|Любой размер|Qualsiasi numero|Cualquier tamaño
 send|Email;Copy;Copied!;Select and copy|E-mail;Copier;Copié !;Sélectionner et copier|Почта;Копировать;Скопировано!;Выберите и скопируйте|Email;Copia;Copiato!;Seleziona e copia|Correo;Copiar;¡Copiado!;Seleccionar y copiar
 error|Choose at least two stickers.;Choose both dates with departure after arrival.|Choisissez au moins deux autocollants.;Sélectionnez les deux dates dans l’ordre.|Выберите хотя бы две наклейки.;Укажите обе даты в правильном порядке.|Scegli almeno due adesivi.;Scegli entrambe le date in ordine.|Elige al menos dos pegatinas.;Elige ambas fechas en orden.
-stickers|Tuk-tuk;Train;Elephant;Sigiriya;Whale;Lighthouse;Tea;Lotus;Peacock;Bird;Sun;Palm;Boat|Tuk-tuk;Train;Éléphant;Sigiriya;Baleine;Phare;Thé;Lotus;Paon;Oiseau;Soleil;Palmier;Bateau|Тук-тук;Поезд;Слон;Сигирия;Кит;Маяк;Чай;Лотос;Павлин;Птица;Солнце;Пальма;Лодка|Tuk-tuk;Treno;Elefante;Sigiriya;Balena;Faro;Tè;Loto;Pavone;Uccello;Sole;Palma;Barca|Tuk-tuk;Tren;Elefante;Sigiriya;Ballena;Faro;Té;Loto;Pavo real;Ave;Sol;Palmera;Barco
+stickers|Train;Elephant;Sigiriya;Whale;Lighthouse;Tea;Lotus;Peacock;Bird;Sun;Palm;Boat|Train;Éléphant;Sigiriya;Baleine;Phare;Thé;Lotus;Paon;Oiseau;Soleil;Palmier;Bateau|Поезд;Слон;Сигирия;Кит;Маяк;Чай;Лотос;Павлин;Птица;Солнце;Пальма;Лодка|Treno;Elefante;Sigiriya;Balena;Faro;Tè;Loto;Pavone;Uccello;Sole;Palma;Barca|Tren;Elefante;Sigiriya;Ballena;Faro;Té;Loto;Pavo real;Ave;Sol;Palmera;Barco
 `
   .trim()
   .split("\n");
+rows.push(...intro.trim().split(/\r?\n/));
 rows.push(...journeys.trim().split(/\r?\n/));
 rows.push(...additions.trim().split(/\r?\n/));
 rows.push(...planning.trim().split(/\r?\n/));

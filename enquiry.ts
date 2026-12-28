@@ -4,7 +4,7 @@ import { media } from "./media";
 
 // The homepage enquiry: five small questions that fill in a boarding pass.
 // Nothing is stored or sent here. The last step opens WhatsApp or email with the message written.
-export const parties = ["bird", "boat", "elephant", "tuk"];
+export const parties = ["who-solo", "who-couple", "who-family", "who-friends"];
 const keys = ["who", "dream", "when", "long"] as const;
 type Key = "who" | "when" | "long";
 const answers: Record<Key, number> = { who: -1, when: -1, long: -1 };

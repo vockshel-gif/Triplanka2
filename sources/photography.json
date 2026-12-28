@@ -14,10 +14,9 @@
     "cropped": true
   },
   "bentota": {
-    "source": "https://commons.wikimedia.org/wiki/File:Sri_Lanka%2C_Bentota%2C_beach_%282%29.JPG",
-    "author": "Vincent van Zeijst",
-    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sri_Lanka%2C_Bentota%2C_beach_%282%29.JPG/250px-Sri_Lanka%2C_Bentota%2C_beach_%282%29.JPG"
+    "source": "https://commons.wikimedia.org/wiki/File:Bentota_Beach_-_panoramio.jpg",
+    "author": "Pavan Lulla",
+    "license": "https://creativecommons.org/licenses/by/3.0/"
   },
   "colombo": {
     "source": "https://commons.wikimedia.org/wiki/File:Independence_Commemoration_Hall.jpg",
@@ -164,5 +163,33 @@
     "author": "Honeplus",
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Weligama_Beach_in_Sri_Lanka.jpg"
+  },
+  "adams-peak": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sri_Pada_-Adam%27s_Peak.jpg",
+    "author": "Nisal Senanayaka",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "cropped": true,
+    "title": "Adam’s Peak, homepage photo"
+  },
+  "film-hill": {
+    "source": "https://pixabay.com/videos/coconut-palm-palm-tree-309435/",
+    "author": "fillvacofficial",
+    "license": "https://pixabay.com/service/license-summary/",
+    "video": true,
+    "title": "Homepage film: Coconut Tree Hill, Mirissa"
+  },
+  "film-rock": {
+    "source": "https://pixabay.com/videos/sigiriya-sri-lanka-rock-fortress-191283/",
+    "author": "nuwaus",
+    "license": "https://pixabay.com/service/license-summary/",
+    "video": true,
+    "title": "Homepage film: Sigiriya"
+  },
+  "film-bridge": {
+    "source": "https://pixabay.com/videos/nine-arch-bridge-railway-bridge-182129/",
+    "author": "u_e4a7lny092",
+    "license": "https://pixabay.com/service/license-summary/",
+    "video": true,
+    "title": "Homepage film: Nine Arches Bridge"
   }
 }
