@@ -357,15 +357,16 @@ section#enquire {
 }
 .route strong {
   display: block;
-  font-size: 34px;
+  font-size: 23px;
   font-weight: 900;
-  line-height: 1.05;
+  line-height: 1.15;
 }
 .route > div:last-child {
+  white-space: nowrap;
   text-align: right;
 }
 .route > i {
-  flex: 1;
+  flex: 0 1 40px;
   text-align: center;
   color: #ce533f;
   font-size: 22px;
@@ -605,4 +606,13 @@ section#enquire {
   .licence img {
     width: 66px;
   }
+}
+.crew img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  object-fit: contain;
 }

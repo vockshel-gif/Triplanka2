@@ -92,7 +92,8 @@ const { pathToFileURL } = require("node:url");
       for (const part of ["Family", "Ancient Anuradhapura, Leopards", "July", "8–10 days", "Sample & Guest"])
         assert.ok(sent.searchParams.get("text").includes(part), part);
       assert.ok((await p.getAttribute("#passMail", "href")).startsWith("mailto:serenev@sltnet.lk?"));
-      assert.match(await p.innerText(".stubRows"), /Leopards/);
+      assert.equal(await p.locator(".stubRows button").count(), 3);
+      assert.match(await p.innerText(".route"), /Your destination[\s\S]*Sri Lanka/);
       // One form only: no second trip builder, no pop-up planner.
       assert.equal(await p.locator('#types,#sizes,main [data-act="plan"]').count(), 0);
       await click("vibe 1");

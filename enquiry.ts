@@ -119,19 +119,15 @@ export function enquiry(
 <div class="sendRow"><a class="btn green" id="passChat" target="_blank" rel="noopener"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i>${w[12]}</a><a class="btn" id="passMail">${w[13]}</a></div>
 <p>${w[14]}</p></div>`;
 
+  // The card shows three answers. The name and the wishes go in the message only.
   function stub() {
     const titles = [w[16], w[17], w[18], w[21], w[15]];
     const row = (i: number) =>
-      `<button type="button" data-step="${i}" class="${i === 1 ? "wide " : ""}${answer(i) ? "set" : ""}"><small>${titles[i]}</small><b></b></button>`;
-    root.querySelector(".stubRows")!.innerHTML = [4, 0, 1, 2, 3].map(row).join("");
+      `<button type="button" data-step="${i}" class="${i ? "" : "wide "}${answer(i) ? "set" : ""}"><small>${titles[i]}</small><b></b></button>`;
+    root.querySelector(".stubRows")!.innerHTML = [0, 2, 3].map(row).join("");
     root.querySelectorAll<HTMLElement>(".stubRows button").forEach((b) => {
       const i = +b.dataset.step!;
-      // A long wish list is shortened here. The message always has all of it.
-      const wishList = answer(1).split(", ");
-      b.querySelector("b")!.textContent =
-        (i === 1 && wishList.length > 3
-          ? wishList.slice(0, 2).join(", ") + " +" + (wishList.length - 2)
-          : answer(i)) || "· · ·";
+      b.querySelector("b")!.textContent = answer(i) || "· · ·";
     });
     const picked = root.querySelector<HTMLElement>(".picked")!;
     picked.hidden = !places().length;
@@ -205,9 +201,9 @@ export function enquiry(
   root.innerHTML = `<div class="passHead"><small>${w[0]}</small><h2>${w[1]} <em>${w[2]}</em></h2><p>${w[23]}</p></div>
 <div class="pass"><div class="track" aria-hidden="true"><i></i>${img("train")}</div>
 <div class="question"></div>
-<aside class="stub"><div class="route"><div><small>${w[24]}</small><strong>${w[25]}</strong></div><i aria-hidden="true" class="fa-solid fa-plane"></i><div><small>${w[26]} · Colombo</small><strong>CMB</strong></div></div>
+<aside class="stub"><div class="route"><div><small>${w[24]}</small><strong>${w[25]}</strong></div><i aria-hidden="true" class="fa-solid fa-plane"></i><div><small>${w[26]}</small><strong>${lang === "ru" ? "Шри-Ланка" : "Sri Lanka"}</strong></div></div>
 <div class="stubRows"></div><p class="picked" hidden></p><div class="stamps" aria-hidden="true"></div>
-<div class="crew">${["susan-eardly", "pavani-imeshika", "tharushi-kavindya"].map((n) => `<img src="${media("team-" + n + ".webp")}" alt="" loading="lazy" width="40" height="50">`).join("")}<span>${w[27]}</span></div></aside></div>`;
+<div class="crew"><img src="${media("avatar.svg")}" alt="" width="64" height="64"><span>${w[27]}</span></div></aside></div>`;
   root.onclick = (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>(
       "[data-ask],[data-step],[data-dream],[data-kind],[data-next]",
