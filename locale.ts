@@ -42,7 +42,7 @@ activities|Walk the fort ramparts at sunset.;Watch for whales on a guided boat t
 about|We’re Trip Sri Lanka|Nous sommes Trip Sri Lanka|Мы — Trip Sri Lanka|Siamo Trip Sri Lanka|Somos Trip Sri Lanka
 bio|Our local team plans private journeys around your interests. Tell us what you’d love to see, and we’ll help you choose the stops, stays and pace.|Notre équipe locale conçoit des voyages privés selon vos envies. Racontez-nous vos rêves et nous vous aiderons à choisir les étapes, les hébergements et le rythme.|Наша местная команда создаёт частные туры по вашим интересам. Расскажите о своих планах, и мы поможем выбрать маршрут, отели и темп поездки.|Il nostro team locale crea viaggi privati su misura. Raccontaci cosa vorresti vedere e ti aiuteremo a scegliere tappe, alloggi e ritmo.|Nuestro equipo local organiza viajes privados a medida. Cuéntanos qué quieres conocer y te ayudaremos a elegir las paradas, el alojamiento y el ritmo.
 fairs|Global Travel Fairs|Salons internationaux du tourisme|Международные выставки туризма|Fiere internazionali del turismo|Ferias internacionales de turismo
-reviews|Guest words|Paroles de voyageurs|Отзывы гостей|Voci dei viaggiatori|Nuestros viajeros
+reviews|Guest Reviews|Avis des voyageurs|Отзывы гостей|Recensioni dei viaggiatori|Opiniones de viajeros
 sitemap|Sitemap|Plan du site|Карта сайта|Mappa del sito|Mapa del sitio
 hotels|Hotels|Hôtels|Отели|Hotel|Hoteles
 stays|Beach resort;Hill Country bungalow;Boutique hotel|Hôtel de plage;Bungalow en montagne;Hôtel de charme|Пляжный курорт;Бунгало в горах;Бутик-отель|Resort sul mare;Bungalow in collina;Boutique hotel|Resort de playa;Bungaló de montaña;Hotel boutique

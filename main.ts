@@ -39,7 +39,7 @@ const wa = "https://wa.me/94773507005",
 const motifs = [
   "surf",
   "leopard",
-  "monkey",
+  "family",
   "rock",
   "flower",
   "lotus",
@@ -258,7 +258,7 @@ ${["bird", "palm", "elephant", "corner"].map((s, i) => sticker(slides[0][2][i]).
 <section class="wrap center" id="guide"><small>${list("nav")[2]}</small><h2>${list("guide")[0]} <em>${list("guide")[1]}</em></h2><p>${t("guideHint")}</p>
 <div class="choices" id="months"></div>
 <div id="modes" class="choices"></div><div id="insights"></div></section>
-<section id="about" class="wrap"><figure><img loading="lazy" class="scene" src="${photoUrl(3)}" alt="${places[3]}"><figcaption>${places[3]}</figcaption></figure><div><small>${list("nav")[3]}</small><h2>${t("about")}</h2><p>${t("bio")}</p>${startPlan()}</div></section>
+<section id="about" class="wrap"><img loading="lazy" class="journeyArt" src="${media("journey.svg")}" alt="" width="600" height="420"><div><h2>${t("about")}</h2><p>${t("bio")}</p>${startPlan()}</div></section>
 
 <section class="wrap center books" id="travelers"><small>${list("albumTitle")[0]}</small><h2>${list("albumTitle")[1]}</h2><div id="travelBook"></div></section>
 <section class="wrap center" id="reviews"><h2>${t("reviews")}</h2><div id="stories"></div></section>
@@ -686,7 +686,7 @@ const observer = new IntersectionObserver(
 function observe() {
   observer.disconnect();
   document
-    .querySelectorAll("section:not(.hero),.scene")
+    .querySelectorAll("section:not(.hero),.scene,.value")
     .forEach((node) => observer.observe(node));
   if (root) updateNav();
 }

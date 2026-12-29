@@ -969,18 +969,9 @@ html[lang="ru"] h1 {
   text-align: left;
 }
 
-#about figure {
-  margin: 3%;
-  background: var(--card);
-  border: 2px solid;
-  padding: 14px;
-  box-shadow: 4px 6px;
-  transform: rotate(-3deg);
-}
-#about img {
-  aspect-ratio: 1.5;
-  object-fit: cover;
-  object-position: center 45%;
+.journeyArt {
+  width: 100%;
+  height: auto;
 }
 figcaption {
   text-align: center;
@@ -1053,7 +1044,7 @@ html[data-theme="dark"] {
 [data-theme="dark"] .wave {
   filter: invert(1);
 }
-[data-theme="dark"] :is(article, dialog, #tours, #vibes button, #about figure) {
+[data-theme="dark"] :is(article, dialog, #tours, #vibes button) {
   box-shadow: 4px 5px var(--line);
 }
 @media (min-width: 1091px) and (max-width: 1250px) {

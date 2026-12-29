@@ -158,7 +158,6 @@ export function book(lang: string) {
     [
       "about",
       keys[1],
-      "operator",
       "reviews",
       "gallery",
       "travel-fairs",
@@ -209,6 +208,23 @@ export function book(lang: string) {
   const family = `<h2>${ls("aboutHeads")[6]}</h2>${ls("family")
     .map((p) => `<p>${p}</p>`)
     .join("")}`;
+  // Culture, vision and mission show one line and open for the full text.
+  // Values and philosophy are short enough to show whole.
+  const signs = ["camera-retro", "binoculars", "mountain-sun", "handshake-angle", "heart"];
+  const value = (i: number) => {
+    const sign = `<i aria-hidden="true" class="fa-solid fa-${signs[i - 1]}"></i>`,
+      name = ls("aboutHeads")[i],
+      lead = ls("aboutLeads")[i - 1];
+    return lead
+      ? `<details class="value v${i}"><summary>${sign}<span><b>${name}</b>${lead}</span></summary><p>${ls("aboutText")[i]}</p></details>`
+      : `<div class="value v${i}"><div>${sign}<span><b>${name}</b>${ls("aboutText")[i]}</span></div></div>`;
+  };
+  const phone = (label: string) => {
+    const n = label.replace(/\D/g, "");
+    return `<p><a href="tel:+${n}">${label}</a><a class="app wa" href="https://wa.me/${n}" aria-label="WhatsApp ${label}"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i></a><a class="app viber" href="viber://chat?number=%2B${n}" aria-label="Viber ${label}"><i aria-hidden="true" class="fa-brands fa-viber"></i></a></p>`;
+  };
+  const mailTo = (m: string) => `<p><a href="mailto:${m}">${m}</a></p>`;
+  const reach = `<div class="reach"><div><i aria-hidden="true" class="fa-solid fa-phone-volume"></i><h2>${ls("reach")[0]}</h2>${phone("+94 77 350 7005")}${phone("+94 77 775 1788")}</div><div><i aria-hidden="true" class="fa-solid fa-envelope-open-text"></i><h2>${ls("reach")[1]}</h2>${mailTo("serenev@sltnet.lk")}${mailTo("susan@eol.lk")}</div></div>`;
   const chapter = (i: number) => ls("guideCopy")[i];
   const topic = (i: number) => notes[i] || notes[6];
   const faqs = [
@@ -437,20 +453,15 @@ export function book(lang: string) {
       case "about":
         return (
           story(0) +
-          grid([1, 2, 3, 4, 5].map((i) => tile(story(i))).join("")) +
+          '<div class="values">' + [1, 2, 3, 4, 5].map(value).join("") + "</div>" +
           family +
-          chips(["our-team", "operator", "contact"])
+          chips(["our-team", "contact"])
         );
       case "operator":
       case "contact":
         return (
-          '<h3>Serene Vacations Lanka (Pvt) Ltd.</h3><p>Marine City Business Complex, No. 46, 1/8, First Floor, Station Road, Dehiwala, Sri Lanka</p><div class="tags"><a href="tel:+94773507005">+94 77 350 7005</a><a href="https://wa.me/94773507005">WhatsApp</a>' +
-          (pageKey === "contact"
-            ? '<a href="tel:+94777751788">+94 77 775 1788</a><a href="https://wa.me/94777751788">WhatsApp</a><a href="mailto:susan@eol.lk">susan@eol.lk</a>'
-            : "") +
-          '<a href="mailto:serenev@sltnet.lk?subject=Trip%20Sri%20Lanka%20Feedback">' +
-          f[34] +
-          " · serenev@sltnet.lk</a></div>" +
+          '<h3>Serene Vacations Lanka (Pvt) Ltd.</h3><p>Marine City Business Complex, No. 46, 1/8, First Floor, Station Road, Dehiwala, Sri Lanka</p>' +
+          reach +
           (pageKey === "contact" ? "<p>" + t("embark") + "</p>" : "") +
           button(6) +
           (pageKey === "contact" ? family : "") +
