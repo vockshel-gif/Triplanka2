@@ -2,12 +2,11 @@ import "./enquiry.css";
 import { translate, languages, labels } from "./locale";
 import { media } from "./media";
 
-// The homepage enquiry: five small questions that fill in a boarding pass.
+// The homepage enquiry: four small questions that fill in a boarding pass.
 // Nothing is stored or sent here. The last step opens WhatsApp or email with the message written.
-export const parties = ["who-solo", "who-couple", "who-family", "who-friends"];
-const keys = ["who", "dream", "when", "long"] as const;
-type Key = "who" | "when" | "long";
-const answers: Record<Key, number> = { who: -1, when: -1, long: -1 };
+const keys = ["dream", "when", "long"] as const;
+type Key = "when" | "long";
+const answers: Record<Key, number> = { when: -1, long: -1 };
 // Dream pictures in four groups, in the order of the "dreams" texts.
 const groups = [
   "sigiriya anuradhapura polonnaruwa dambulla mihintale avukana nalanda kandy perahera kataragama galle jaffna",
@@ -48,14 +47,13 @@ export function enquiry(
     return [...all.slice(7), all[2]];
   };
   const options = (l = lang) => ({
-    who: words("types", l),
     when: [...monthNames(l), translate(l, "flex")],
     long: words("pass", l).slice(4, 9),
   });
   const questions = (l = lang) => {
     const p = words("pass", l),
       s = words("steps", l);
-    return [s[0], p[19], s[1], p[3], p[9]];
+    return [p[19], s[1], p[3], p[9]];
   };
   const answer = (i: number, l = lang) => {
     const key = keys[i];
@@ -85,16 +83,15 @@ export function enquiry(
     (lang === "en"
       ? ""
       : `\n\n— English (${labels[languages.indexOf(lang)]}) —\n` + lines("en"));
-  const filled = () => [0, 1, 2, 3, 4].filter((i) => answer(i)).length;
+  const filled = () => [0, 1, 2, 3].filter((i) => answer(i)).length;
 
   function choices() {
     const key = keys[step] as Key;
-    const picture = key === "who" ? parties : undefined;
     const names = key === "when" ? [...months, translate(lang, "flex")] : options()[key];
     return `<div class="asks ${key}">${names
       .map(
         (name, i) =>
-          `<button type="button" data-ask="${i}" aria-pressed="${answers[key] === i}">${picture ? img(picture[i]) : ""}<span>${name}</span></button>`,
+          `<button type="button" data-ask="${i}" aria-pressed="${answers[key] === i}"><span>${name}</span></button>`,
       )
       .join("")}</div>`;
   }
@@ -109,7 +106,7 @@ export function enquiry(
       .join("")}</div><div class="dreams">${groups[group]
       .map(
         (s, i) =>
-          `<button type="button" data-dream="${first + i}" aria-pressed="${dreams.has(first + i)}"><img src="${media("dream-" + s + ".webp")}" alt="" width="360" height="240"><span>${wish[7 + first + i]}</span></button>`,
+          `<button type="button" data-dream="${first + i}" aria-pressed="${dreams.has(first + i)}"><img src="${media("dream-" + s + ".webp")}" alt="" loading="lazy" width="360" height="240"><span>${wish[7 + first + i]}</span></button>`,
       )
       .join("")}</div><div class="dreamTools"><button type="button" class="btn" data-dream="${surprise}" aria-pressed="${dreams.has(surprise)}">${wish[2]}</button><button type="button" class="btn coral" data-next ${dreams.size ? "" : "disabled"}>${wish[0]}${dreams.size && !dreams.has(surprise) ? ` (${dreams.size})` : ""} →</button></div>`;
   }
@@ -119,12 +116,12 @@ export function enquiry(
 <div class="sendRow"><a class="btn green" id="passChat" target="_blank" rel="noopener"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i>${w[12]}</a><a class="btn" id="passMail">${w[13]}</a></div>
 <p>${w[14]}</p></div>`;
 
-  // The card shows three answers. The name and the wishes go in the message only.
+  // The card shows two answers. The name and the wishes go in the message only.
   function stub() {
-    const titles = [w[16], w[17], w[18], w[21], w[15]];
+    const titles = [w[17], w[18], w[21], w[15]];
     const row = (i: number) =>
-      `<button type="button" data-step="${i}" class="${i ? "" : "wide "}${answer(i) ? "set" : ""}"><small>${titles[i]}</small><b></b></button>`;
-    root.querySelector(".stubRows")!.innerHTML = [0, 2, 3].map(row).join("");
+      `<button type="button" data-step="${i}" class="${answer(i) ? "set" : ""}"><small>${titles[i]}</small><b></b></button>`;
+    root.querySelector(".stubRows")!.innerHTML = [1, 2].map(row).join("");
     root.querySelectorAll<HTMLElement>(".stubRows button").forEach((b) => {
       const i = +b.dataset.step!;
       b.querySelector("b")!.textContent = answer(i) || "· · ·";
@@ -133,14 +130,13 @@ export function enquiry(
     picked.hidden = !places().length;
     picked.textContent = words("exploring")[5] + ": " + places().join(" · ");
     root.querySelector(".stamps")!.innerHTML =
-      (answers.who >= 0 ? img(parties[answers.who]) : "") +
       [...new Set([...dreams].map(groupOf))]
         .sort()
         .map((i) => img(badges[i] ?? "sun"))
         .join("");
     root
       .querySelector<HTMLElement>(".pass")!
-      .style.setProperty("--done", String(filled() / 5));
+      .style.setProperty("--done", String(filled() / 4));
     const text = encodeURIComponent(message());
     root
       .querySelector("#passChat")
@@ -154,9 +150,9 @@ export function enquiry(
   }
   function draw(focus = false) {
     root.querySelector(".question")!.innerHTML =
-      `<div class="count">${step + 1} / 5${step ? `<button type="button" data-step="${step - 1}">← ${words("fields")[22]}</button>` : ""}</div>
-<h3 tabindex="-1">${questions()[step]}</h3>${step === 1 ? wishes() : step < 4 ? choices() : last()}`;
-    if (step === 4) {
+      `<div class="count">${step + 1} / 4${step ? `<button type="button" data-step="${step - 1}">← ${words("fields")[22]}</button>` : ""}</div>
+<h3 tabindex="-1">${questions()[step]}</h3>${step === 0 ? wishes() : step < 3 ? choices() : last()}`;
+    if (step === 3) {
       const name = root.querySelector<HTMLInputElement>("#passName")!,
         extra = root.querySelector<HTMLTextAreaElement>("#passNote")!;
       name.value = customer;
@@ -182,7 +178,7 @@ export function enquiry(
     const open = keys.findIndex((k) =>
       k === "dream" ? !dreams.size : answers[k] < 0,
     );
-    step = open < 0 ? 4 : open;
+    step = open < 0 ? 3 : open;
     draw(true);
   }
   function pick(value: number) {

@@ -79,10 +79,10 @@ const { pathToFileURL } = require("node:url");
       assert.ok(await p.locator("#tradeBook").isHidden());
       await p.selectOption("#fairIndex", "2");
       assert.match(await p.innerText("#tradeBook figcaption"), /BTL/);
-      // The first question is asked in the form only, not in the hero.
-      assert.equal(await p.locator(".hero .starter").count(), 0);
+      // Nobody is asked who is travelling, in the hero or in the form.
+      assert.equal(await p.locator(".starter,.asks.who").count(), 0);
+      assert.doesNotMatch(await p.innerText("main"), /who.s travelling/i);
       await click("enquire");
-      await p.click('.asks.who [data-ask="2"]');
       assert.equal(await p.locator("[data-kind]").count(), 4);
       await p.click('[data-dream="1"]');
       await p.click('[data-kind="1"]');
@@ -92,10 +92,10 @@ const { pathToFileURL } = require("node:url");
       await p.fill("#passName", "Sample & Guest");
       const sent = new URL(await p.getAttribute("#passChat", "href"));
       assert.equal(sent.pathname, "/94773507005");
-      for (const part of ["Family", "Ancient Anuradhapura, Leopards", "July", "8–10 days", "Sample & Guest"])
+      for (const part of ["Ancient Anuradhapura, Leopards", "July", "8–10 days", "Sample & Guest"])
         assert.ok(sent.searchParams.get("text").includes(part), part);
       assert.ok((await p.getAttribute("#passMail", "href")).startsWith("mailto:serenev@sltnet.lk?"));
-      assert.equal(await p.locator(".stubRows button").count(), 3);
+      assert.equal(await p.locator(".stubRows button").count(), 2);
       assert.match(await p.innerText(".route"), /Your destination[\s\S]*Sri Lanka/);
       // One form only: no second trip builder, no pop-up planner.
       assert.equal(await p.locator('#types,#sizes,main [data-act="plan"]').count(), 0);

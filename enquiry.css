@@ -100,16 +100,6 @@ section#enquire {
   padding: 10px 8px;
   min-width: 0;
 }
-.asks img {
-  display: block;
-  width: 100%;
-  height: 74px;
-  margin-bottom: 8px;
-  object-fit: contain;
-}
-.asks.who img {
-  height: 120px;
-}
 .asks [aria-pressed="true"] {
   background: #3fa7b5;
   color: #2b2623;
@@ -351,9 +341,6 @@ section#enquire {
   background: none;
   text-align: left;
 }
-.stubRows .wide {
-  grid-column: 1 / -1;
-}
 .stubRows :is(small, b) {
   display: block;
 }
@@ -416,9 +403,6 @@ section#enquire {
   .dreams {
     grid-template-columns: repeat(3, 1fr);
   }
-  .asks.who {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 @media (max-width: 760px) {
   .pass {
@@ -436,9 +420,6 @@ section#enquire {
   }
   .asks.when {
     grid-template-columns: repeat(3, 1fr);
-  }
-  .asks.who img {
-    height: 84px;
   }
   .kinds {
     grid-template-columns: 1fr 1fr;
@@ -501,11 +482,6 @@ section#enquire {
   }
 }
 
-/* The travel icons are drawn for a cream card, so the card stays cream at night. */
-[data-theme="dark"] .asks.who button:not(:hover, [aria-pressed="true"]) {
-  background: #faf0dd;
-  color: #2b2623;
-}
 /* Tourism licence and years of experience, under the tours button */
 .licence {
   display: flex;
