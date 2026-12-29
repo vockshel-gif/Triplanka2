@@ -192,8 +192,38 @@ export function book(lang: string) {
         t("per") +
         " · " +
         t("valid");
+  // The client's own tour descriptions. Two tours do not have one yet.
+  const described = [0, 1, 2, 5];
+  const length = (i: number) =>
+    `${routes[i].length} ${f[1]} · ${nights(i)} ${f[2]}`;
+  const about = (i: number) => {
+    const n = described.indexOf(i);
+    return n < 0 ? "" : `<p class="tourText">${ls("tourText")[n]}</p>`;
+  };
+  // Every line has a short lead. The tour's own page adds the full sentence.
+  const facts = (i: number, full = false) => {
+    const n = described.indexOf(i);
+    if (n < 0) return "";
+    const x = ls("tourLines"),
+      extra = ls("tourExtras"),
+      stay = +nights(i);
+    const lines = [
+      ["bed", x[0].replace("#", String(stay)), x[1]],
+      ["utensils", x[2].replace("#", String(stay * 2)), x[3]],
+      ["van-shuttle", x[4], x[5]],
+      [["map-location-dot", "umbrella-beach", "landmark", "heart"][n], extra[n], n ? "" : extra[4]],
+      // The honeymoon text does not promise a tour team.
+      ...(i === 5 ? [] : [["user-group", x[6], x[7]]]),
+    ];
+    return `<ul class="facts">${lines
+      .map(
+        ([sign, lead, rest]) =>
+          `<li><i aria-hidden="true" class="fa-solid fa-${sign}"></i><span><b>${lead}</b>${full && rest ? `<br>${rest}` : ""}</span></li>`,
+      )
+      .join("")}</ul>`;
+  };
   const packageCard = (i: number) =>
-    `<div class="tile" data-category="${matchTour.map((x, k) => (x === i ? k : "")).join(" ")}" data-length="${routes[i].length}">${tourPhoto(i)}<small>${routes[i].length} ${f[1]} · ${f[2]} ${nights(i)}</small><h3>${a(product(i))}</h3><p>${routes[i].slice(1, 4).join(" · ")}</p><b>${cost(i)}</b><p>${t([0, 2, 3].includes(i) ? "routeNote" : "proposed")}</p>${button(i)}</div>`;
+    `<div class="tile" data-category="${matchTour.map((x, k) => (x === i ? k : "")).join(" ")}" data-length="${routes[i].length}">${tourPhoto(i)}<small>${length(i)}</small><h3>${a(product(i))}</h3>${about(i)}${facts(i)}<p>${routes[i].slice(1, 4).join(" · ")}</p><b>${cost(i)}</b><p>${t([0, 2, 3].includes(i) ? "routeNote" : "proposed")}</p>${button(i)}</div>`;
   const search = `<label>${f[32]} <input type="search" data-search></label><output id="results"></output>`;
   const filter = (
     attr: string,
@@ -251,14 +281,14 @@ export function book(lang: string) {
       })
       .join("");
     return (
-      `<div class="spread"><div><h2>${route.length} ${f[1]} · ${f[2]} ${nights(i)}</h2><p>${t(arch ? "routeNote" : "proposed")}</p>${days}</div><aside class="tile">${tourPhoto(i)}${trace(route)}<b>${cost(i)}</b>${button(i)}<p>${t("estimate")}</p></aside></div>` +
+      `<div class="spread"><div><h2>${length(i)}</h2>${about(i)}${facts(i, true)}<p>${t(arch ? "routeNote" : "proposed")}</p>${days}</div><aside class="tile">${tourPhoto(i)}${trace(route)}<b>${cost(i)}</b>${button(i)}<p>${t("estimate")}</p></aside></div>` +
       grid(
         tile(
           "<h3>" +
             f[28] +
             "</h3>" +
             (i
-              ? f[27]
+              ? facts(i) || f[27]
               : ls("includes").join(" · ") + "<p>" + notes[1] + "</p>"),
         ) +
           tile("<h3>" + f[29] + "</h3>" + (i ? f[27] : t("excluded"))) +

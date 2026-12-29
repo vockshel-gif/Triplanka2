@@ -46,7 +46,7 @@ export const hotels = [
   "Wadduwa · Serene Pavilions",
 ];
 export const nights = (i: number) =>
-  i > 0 && i < 6 ? routes[i].length - 1 : "?";
+  i >= 0 && i < 6 ? routes[i].length - 1 : "?";
 export const product = (i: number) => "tours/" + slugs[i];
 export const slug = (s: string) => s.toLowerCase().replaceAll(" ", "-");
 export const href = (key: string) =>
