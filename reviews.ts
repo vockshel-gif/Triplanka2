@@ -129,8 +129,41 @@ export function mountReviews(lang: string, show: (content: string) => void) {
         else paint();
       };
   paint();
+  // The reviews move on by themselves, slowly enough to read. They wait while
+  // someone is using them, off screen, and for people who ask for less motion.
+  const count = root.querySelector(".storyControls span")!;
+  let due = Date.now() + 6000;
+  const rest = () => {
+    due = Date.now() + 12000;
+    count.setAttribute("aria-live", "polite");
+  };
+  for (const type of ["pointerdown", "pointerup", "click", "keydown"])
+    root.addEventListener(type, rest, true);
+  clearInterval(timer);
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+    timer = window.setInterval(() => {
+      const box = viewport.getBoundingClientRect(),
+        middle = box.top + box.height / 2;
+      if (
+        document.hidden ||
+        drag !== undefined ||
+        document.querySelector("dialog[open]") ||
+        root.querySelector(":focus-visible") ||
+        (matchMedia("(hover:hover)").matches && root.matches(":hover")) ||
+        middle < 0 ||
+        middle > innerHeight
+      )
+        due = Math.max(due, Date.now() + 6000);
+      else if (Date.now() >= due) {
+        due = Date.now() + 6000;
+        // Screen readers should not hear every automatic move.
+        count.setAttribute("aria-live", "off");
+        move(1);
+      }
+    }, 250);
   watcher?.disconnect();
   watcher = new ResizeObserver(paint);
   watcher.observe(viewport);
 }
 let watcher: ResizeObserver | undefined;
+let timer: number | undefined;
