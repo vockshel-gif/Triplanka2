@@ -228,12 +228,8 @@ export function enquiry(
   };
   draw();
   return {
-    // The hero asks the first question and hands the answer over.
-    begin(value?: number) {
-      if (value !== undefined) {
-        step = 0;
-        pick(value);
-      } else draw(true);
+    begin() {
+      draw(true);
     },
     // A sticker, the explorer or the seasonal map can fill in an answer too.
     wish(name: string) {

@@ -79,7 +79,10 @@ const { pathToFileURL } = require("node:url");
       assert.ok(await p.locator("#tradeBook").isHidden());
       await p.selectOption("#fairIndex", "2");
       assert.match(await p.innerText("#tradeBook figcaption"), /BTL/);
-      await click("start 2");
+      // The first question is asked in the form only, not in the hero.
+      assert.equal(await p.locator(".hero .starter").count(), 0);
+      await click("enquire");
+      await p.click('.asks.who [data-ask="2"]');
       assert.equal(await p.locator("[data-kind]").count(), 4);
       await p.click('[data-dream="1"]');
       await p.click('[data-kind="1"]');

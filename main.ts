@@ -100,7 +100,7 @@ const stamps = [
   "boat",
 ];
 import { translate, languages, labels } from "./locale";
-import { enquiry, parties } from "./enquiry";
+import { enquiry } from "./enquiry";
 import { atlas, sites, suggested, inSeason } from "./map";
 import { mountReviews } from "./reviews";
 function read(k: string) {
@@ -158,7 +158,6 @@ let picks = ["train", "elephant"];
 
 let months: string[] = [],
   vibes: string[] = [],
-  types: string[] = [],
   places: string[] = [];
 const ids = ["tours", "destinations", "guide", "about"];
 const nav = () => book(lang).navigation;
@@ -190,10 +189,10 @@ const stickerWish: Record<string, string> = {
   palm: "beaches",
   boat: "beaches",
 };
-function toEnquiry(value?: number) {
+function toEnquiry() {
   if (dialog.open) dialog.close();
-  form?.begin(value);
-  $(value === undefined ? "#enquire" : ".pass").scrollIntoView({
+  form?.begin();
+  $("#enquire").scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion:reduce)").matches
       ? "auto"
       : "smooth",
@@ -218,10 +217,8 @@ function render() {
       .replace(".", ""),
   );
   vibes = list("vibes");
-  types = list("types");
   places = list("places");
-  const steps = list("steps"),
-    links = list("links");
+  const links = list("links");
   $('meta[name="description"]').setAttribute("content", t("intro"));
   const social = (href: string, text: string) =>
     `<a href="${href}" target="_blank" class="social" aria-label="${text}" rel="noopener noreferrer"><i aria-hidden="true" class="fa-brands fa-${text.toLowerCase()}"></i></a>`;
@@ -238,7 +235,7 @@ function render() {
 <section class="wrap hero"><div class="film" aria-hidden="true"><video src="${media("island.mp4")}" poster="${media("island.jpg")}" muted loop playsinline tabindex="-1" ${calm ? 'preload="none"' : "autoplay"}></video></div><div class="intro"><div class="eyebrow">${t("tag")}</div>
 <h1>Sri Lanka,<br><em>${t("headline")}<svg viewBox="0 0 400 32"><path fill="#E9B949" d="M1 24Q147 -15 399 13 Q342 12 311 15 Q369 14 395 22 Q182 7 6 31Z"/></svg></em>${sticker("sun")}</h1>
 <p>${t("intro")}</p>
-<div class="starter"><b>${steps[0]}</b><div>${types.map((name, i) => button(art(parties[i]) + name, "start " + i)).join("")}</div></div><a href="${href("tours")}">${t("explore")}</a>
+<a class="btn coral" href="${href("tours")}">${t("explore")}</a>
 <div class="licence"><img src="${media("years.png")}" alt="${t("years")}" width="327" height="346"><span>SLTDA Reg. No – SLTDA/SQA/TA/01629</span></div></div>
 <div class="album"><img class="flagship" src="${media("trip-logo.png")}" alt="Trip Sri Lanka">
 <svg class="trail" viewBox="0 0 600 500"><path d="M5 155C180 95 30 0 35 90S360 0 542 108S480 320 591 378" stroke="#2B2623" stroke-width="2" stroke-dasharray="7 7" fill="none"/></svg>
@@ -632,9 +629,6 @@ document.addEventListener("click", async (e) => {
       } else dossier(matchTour[vibe]);
       break;
     }
-    case "start":
-      toEnquiry(n);
-      break;
     case "enquire":
       toEnquiry();
       break;
