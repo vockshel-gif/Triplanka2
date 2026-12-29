@@ -164,13 +164,6 @@
     "license": "https://creativecommons.org/licenses/by-sa/3.0/",
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Weligama_Beach_in_Sri_Lanka.jpg"
   },
-  "adams-peak": {
-    "source": "https://commons.wikimedia.org/wiki/File:Sri_Pada_-Adam%27s_Peak.jpg",
-    "author": "Nisal Senanayaka",
-    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "cropped": true,
-    "title": "Adam’s Peak, homepage photo"
-  },
   "film-hill": {
     "source": "https://pixabay.com/videos/coconut-palm-palm-tree-309435/",
     "author": "fillvacofficial",
@@ -191,5 +184,33 @@
     "license": "https://pixabay.com/service/license-summary/",
     "video": true,
     "title": "Homepage film: Nine Arches Bridge"
+  },
+  "galle-fort": {
+    "source": "https://commons.wikimedia.org/wiki/File:SL_Galle_Fort_asv2020-01_img24.jpg",
+    "author": "A.Savin",
+    "license": "https://artlibre.org/licence/lal/en/",
+    "cropped": true,
+    "title": "Galle Fort lighthouse, homepage photo"
+  },
+  "yala-leopard": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_Leopard_(Panthera_pardus_kotiya).jpg",
+    "author": "Senalfernando",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "cropped": true,
+    "title": "Yala leopard, homepage photo"
+  },
+  "peak-sunrise": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sunrise_from_the_top_of_Sri_Pada_(Adam%27s_Peak)_Sri_Lanka.jpg",
+    "author": "Eli Solidum",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "cropped": true,
+    "title": "Adam’s Peak, homepage photo"
+  },
+  "thuparamaya": {
+    "source": "https://commons.wikimedia.org/wiki/File:Anuradhapura_-_55465487141.jpg",
+    "author": "xiquinhosilva",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "cropped": true,
+    "title": "Anuradhapura, homepage photo"
   }
 }

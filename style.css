@@ -1760,7 +1760,7 @@ footer .brand img {
 [data-theme="dark"] .secondary {
   filter: brightness(0) invert(95%) sepia(15%);
 }
-/* The client's original logo, never recoloured. It is a JPEG on white, so it sits on a white sticker. */
+/* The client's original logo, never recoloured. It is on white, so it sits on a white sticker. */
 .brand img,
 .flagship {
   box-sizing: border-box;

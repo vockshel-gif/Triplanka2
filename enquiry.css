@@ -616,3 +616,17 @@ section#enquire {
   border-radius: 50%;
   object-fit: contain;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .photo {
+    overflow-x: clip;
+  }
+  .photo img {
+    animation: slideIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes slideIn {
+    from {
+      transform: translateX(45%);
+      opacity: 0;
+    }
+  }
+}

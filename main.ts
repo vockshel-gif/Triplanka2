@@ -24,7 +24,7 @@ import "@fortawesome/fontawesome-free/css/brands.css";
 import "./style.css";
 import { explore, album, stops, stopNames, current } from "./journeys";
 import { towns } from "./towns";
-const brand = `<a href="${href("")}" class="brand"><img src="${media("logo.jpg")}" alt="Trip Sri Lanka"></a>`;
+const brand = `<a href="${href("")}" class="brand"><img src="${media("trip-logo.png")}" alt="Trip Sri Lanka"></a>`;
 let spot = -1;
 
 const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
@@ -142,10 +142,10 @@ const slides: [string, number, string[]][] = [
   ["2.jpg", 2, ["rock", "light", "whale", "boat"]],
   ["10.jpg", 4, ["lotus", "palm", "train", "tea"]],
   ["bentota.webp", 5, ["bird", "palm", "whale", "boat"]],
-  ["trip28.webp", 6, ["bird", "palm", "elephant", "peacock"]],
-  ["adams-peak.webp", 7, ["bird", "lotus", "train", "tea"]],
-  ["3.jpg", 8, ["boat", "light", "whale", "palm"]],
-  ["anuradhapura.webp", 9, ["lotus", "palm", "elephant", "peacock"]],
+  ["yala-leopard.webp", 6, ["bird", "palm", "elephant", "peacock"]],
+  ["peak-sunrise.webp", 7, ["bird", "lotus", "train", "tea"]],
+  ["galle-fort.webp", 8, ["boat", "light", "whale", "palm"]],
+  ["thuparamaya.webp", 9, ["lotus", "palm", "elephant", "peacock"]],
 ];
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let slide = 0,
@@ -240,7 +240,7 @@ function render() {
 <p>${t("intro")}</p>
 <div class="starter"><b>${steps[0]}</b><div>${types.map((name, i) => button(art(parties[i]) + name, "start " + i)).join("")}</div></div><a href="${href("tours")}">${t("explore")}</a>
 <div class="licence"><img src="${media("years.png")}" alt="${t("years")}" width="327" height="346"><span>SLTDA Reg. No – SLTDA/SQA/TA/01629</span></div></div>
-<div class="album"><img class="flagship" src="${media("logo.jpg")}" alt="Trip Sri Lanka">
+<div class="album"><img class="flagship" src="${media("trip-logo.png")}" alt="Trip Sri Lanka">
 <svg class="trail" viewBox="0 0 600 500"><path d="M5 155C180 95 30 0 35 90S360 0 542 108S480 320 591 378" stroke="#2B2623" stroke-width="2" stroke-dasharray="7 7" fill="none"/></svg>
 <div class="back"></div><button class="photo" data-act="next" aria-label="${list("photos")[1]}"></button>
 ${["bird", "palm", "elephant", "corner"].map((s, i) => sticker(slides[0][2][i]).replace(/class="[^"]*"/, `class="sticker ${s}"`)).join("")}
@@ -379,6 +379,26 @@ function photos() {
     )
     .join("");
 }
+// The homepage photos move on by themselves. They wait while someone is using
+// them, while they are off screen, and for people who ask for less motion.
+let restUntil = 0;
+if (root && !calm)
+  setInterval(() => {
+    const album = document.querySelector(".album");
+    if (
+      !album ||
+      document.hidden ||
+      Date.now() < restUntil ||
+      document.querySelector("dialog[open]") ||
+      album.querySelector(":focus-visible") ||
+      (matchMedia("(hover:hover)").matches && album.matches(":hover")) ||
+      album.getBoundingClientRect().bottom < 120 ||
+      album.getBoundingClientRect().top > innerHeight
+    )
+      return;
+    slide = (slide + 1) % slides.length;
+    photos();
+  }, 4000);
 function build() {
   save("stops", [...stops].join(","));
   if (!$("#vibes")) return;
@@ -541,6 +561,7 @@ document.addEventListener("click", async (e) => {
     case "next":
     case "prev":
     case "slide":
+      restUntil = Date.now() + 9000;
       slide = act === "slide" ? n : (slide + (act === "next" ? 1 : slides.length - 1)) %
             slides.length;
       photos();
