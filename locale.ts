@@ -1,3 +1,4 @@
+import places from "./places.txt?raw";
 import intro from "./intro.txt?raw";
 import planning from "./planning.txt?raw";
 import editorial from "./editorial.txt?raw";
@@ -57,6 +58,7 @@ stickers|Train;Elephant;Sigiriya;Whale;Lighthouse;Tea;Lotus;Peacock;Bird;Sun;Pal
 `
   .trim()
   .split("\n");
+rows.push(...places.trim().split(/\r?\n/));
 rows.push(...intro.trim().split(/\r?\n/));
 rows.push(...journeys.trim().split(/\r?\n/));
 rows.push(...additions.trim().split(/\r?\n/));

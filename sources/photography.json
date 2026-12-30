@@ -212,5 +212,38 @@
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "cropped": true,
     "title": "Anuradhapura, homepage photo"
+  },
+  "honeymoon": {
+    "source": "https://pixabay.com/photos/wedding-beach-love-couple-1770860/",
+    "author": "summerstock",
+    "license": "https://pixabay.com/service/license-summary/",
+    "title": "Honeymoon Retreat"
+  },
+  "wellness": {
+    "source": "https://pixabay.com/photos/woman-yoga-beach-shore-seashore-1967892/",
+    "author": "Ataner007",
+    "license": "https://pixabay.com/service/license-summary/",
+    "title": "Wellness & Ayurveda Retreats"
+  },
+  "sigiriya-path": {
+    "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_sigiriya_Fortress.jpg",
+    "author": "WKMI96",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "title": "Sigiriya: garden path",
+    "cropped": true
+  },
+  "sigiriya-gardens": {
+    "source": "https://commons.wikimedia.org/wiki/File:LK-sigiriya-anlagen-02.jpg",
+    "author": "Balou46",
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "title": "Sigiriya: royal gardens",
+    "cropped": true
+  },
+  "sigiriya-pidurangala": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pidurangala_rock.jpg",
+    "author": "Dissara",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "title": "Sigiriya: view from Pidurangala",
+    "cropped": true
   }
 }

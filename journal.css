@@ -532,7 +532,7 @@ footer .copyright {
   width: 128px;
 }
 
-/* The client's introduction, offer points and company story */
+/* The client's introduction and company story */
 #welcome {
   padding-bottom: 20px;
 }
@@ -540,16 +540,6 @@ footer .copyright {
   max-width: 68ch;
   margin: 0 auto 18px;
   font-size: 19px;
-}
-.points {
-  display: grid;
-  gap: 10px;
-  max-width: 65ch;
-  margin: 0 0 28px;
-  padding-left: 22px;
-}
-.points li::marker {
-  color: var(--teal);
 }
 .journal h2 {
   margin: 34px 0 14px;
@@ -765,4 +755,184 @@ footer .copyright {
 .spread .facts {
   gap: 14px;
   margin: 20px 0;
+}
+
+/* Special offers: the flyer beside the same offer in the visitor's language */
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 56px);
+  align-items: start;
+  margin-bottom: 30px;
+}
+.offer h2 {
+  margin-top: 0;
+}
+.flyer {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+.flyer img {
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+}
+.deal {
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  background: #e9b949;
+  color: #2b2623;
+}
+.deal b {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.15;
+}
+.offer .facts {
+  gap: 14px;
+  margin: 22px 0;
+}
+@media (max-width: 760px) {
+  .offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flyer {
+    order: 1;
+  }
+}
+
+/* Special offers stands out in the Tours menu: a coral button with a tag */
+.dropdown a[href*="offers"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 1.5px solid #2b2623;
+  background: var(--coral);
+  color: #2b2623;
+}
+.dropdown a[href*="offers"]::before {
+  content: "\f02b";
+  font: 900 0.95em "Font Awesome 7 Free";
+}
+.dropdown a[href*="offers"]:hover {
+  background: #e9b949;
+  color: #2b2623;
+}
+
+/* A full destination page */
+.place .lead {
+  font-size: 21px;
+  line-height: 1.5;
+}
+.place dl {
+  width: 100%;
+  margin: 0 0 12px;
+}
+.place dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 11px 0;
+  border-bottom: 1.5px dashed var(--teal);
+}
+.place dl > div:last-child {
+  border-bottom: 0;
+}
+.place dt {
+  font-weight: 800;
+}
+.place dd {
+  margin: 0;
+  text-align: right;
+}
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 34px 0;
+}
+.shots figure {
+  margin: 0;
+}
+.shots figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.place .sign {
+  font-size: 26px;
+  color: var(--teal);
+}
+.place .tile h3,
+.place .tile p {
+  margin: 0;
+}
+.tips {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 22px;
+}
+.tips li::marker {
+  color: var(--teal);
+}
+.ways {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .shots {
+    grid-template-columns: 84% 84% 84%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .shots figure {
+    scroll-snap-align: start;
+  }
+  .place .lead {
+    font-size: 19px;
+  }
+}
+.place .pairs {
+  gap: 24px 48px;
+  margin: 34px 0;
+}
+.place .pairs section {
+  padding: 0;
+  margin: 0;
+}
+
+/* The card's link covers the whole card. Buttons stay on top of it. */
+.tile.whole {
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+.tile.whole a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 20px;
+}
+.tile.whole :is(button, .btn) {
+  position: relative;
+  z-index: 2;
+}
+.tile.whole:hover {
+  box-shadow: 4px 6px var(--ink);
+}
+.tile.whole:has(a:focus-visible) {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+.journal .tile.whole :has(> a) {
+  position: static;
 }

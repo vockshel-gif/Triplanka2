@@ -79,7 +79,12 @@ export function photography(
       () => img(3),
       () => album(4),
     ][i]();
-  const tourPhoto = (i: number) => img([12, 18, 2, 7, 21, 1][i]);
+  const tourPhoto = (i: number) =>
+    i === 5
+      ? photo("honeymoon", t("coupleAlt"))
+      : i === 4
+        ? photo("wellness", t("yogaAlt"))
+        : img([12, 1, 2, 7][i]);
   const guidePhoto = (i: number) =>
     i === 4
       ? album(7)
@@ -99,7 +104,7 @@ export function photography(
       })
       .join("") +
     "</div>";
-  return { img, experience, tourPhoto, hotelPhoto, guidePhoto, credits };
+  return { photo, img, experience, tourPhoto, hotelPhoto, guidePhoto, credits };
 }
 // Side profiles, intentionally generic. No model or capacity promises.
 export function vehicleArt(car: boolean) {
